@@ -1,4 +1,5 @@
 import { test, expect, type Page } from "@playwright/test";
+import { cardsLanded } from "./pile";
 
 const scene = (page: Page, slug: string) => page.locator(`[data-band="${slug}"] [data-scene]`);
 
@@ -107,10 +108,7 @@ test.describe("project pile", () => {
   test.beforeEach(async ({ page }, info) => {
     test.skip(info.project.name !== "desktop");
     await page.goto("/");
-    // Let every card finish being dealt before picking one up.
-    await page
-      .locator("[data-pile] a")
-      .evaluateAll((els) => Promise.all(els.flatMap((el) => el.getAnimations().map((a) => a.finished))));
+    await cardsLanded(page);
   });
 
   const zappy = (page: Page) => page.locator('[data-pile] a[href="/projects/zappy"]');

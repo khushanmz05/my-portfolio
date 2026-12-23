@@ -1,4 +1,5 @@
 import { test, expect } from "@playwright/test";
+import { cardsLanded } from "./pile";
 
 test("homepage leads with the headline and the featured work", async ({ page }) => {
   await page.goto("/");
@@ -19,6 +20,7 @@ for (const [slug, colour] of [["zappy", "rgb(59, 90, 16)"], ["sensai", "rgb(15, 
 
 test("tabbing backwards never hides the focused link under the top bar", async ({ page }) => {
   await page.goto("/");
+  await cardsLanded(page);
   await page.evaluate(() => {
     document.documentElement.style.scrollBehavior = "auto";
     [...document.querySelectorAll<HTMLElement>("footer a")].at(-1)!.focus();

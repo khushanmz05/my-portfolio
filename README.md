@@ -30,6 +30,14 @@ The first time you run the e2e tests, install the browser: `npx playwright insta
 
 - `NEXT_PUBLIC_SITE_URL`: the public URL used for canonical links, Open Graph and the sitemap. Defaults to `https://khushan-kanakrai.vercel.app`.
 
+## Motion
+
+Each featured project has a short scene that plays once when it scrolls into view. Scenes start out finished, so visitors without JavaScript or with reduced motion see the end result.
+
+- Timing: `src/components/motion/useBeats.ts`
+- Scenes: `src/components/scenes/`, with their CSS in `src/app/globals.css`
+- A picture's scene is set by `scene` in `src/data/projects.ts`
+
 ## Content
 
 - Projects: `src/data/projects.ts`

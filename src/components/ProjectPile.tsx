@@ -11,7 +11,7 @@ const positions = [
 
 export default function ProjectPile({ projects }: { projects: Project[] }) {
   return (
-    <div data-pile className="relative aspect-[640/590] w-full">
+    <div data-pile className="relative isolate aspect-[640/590] w-full">
       {projects.slice(0, positions.length).map((project, index) => {
         const link = primaryLink(project);
         if (!link) return null;

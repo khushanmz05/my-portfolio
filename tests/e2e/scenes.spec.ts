@@ -36,9 +36,10 @@ test("Sensai types its conversation, then stays finished", async ({ page }) => {
 test("MyTorch plays its game to checkmate", async ({ page }) => {
   await page.goto("/");
   await expect(scene(page, "mytorch")).toHaveAttribute("data-beat", "0");
+  const check = seen(page, "[data-verdict]", "Check");
   await show(page, "mytorch");
   const verdict = scene(page, "mytorch").locator("[data-verdict]");
-  await seen(page, "[data-verdict]", "Check");
+  await check;
   await expect(verdict).toHaveText("Checkmate");
 });
 
@@ -53,17 +54,21 @@ test("Dashboard's halves join into one picture", async ({ page }) => {
 test("Livedrop counts down, then drops", async ({ page }) => {
   await page.goto("/");
   await expect(scene(page, "livedrop")).toHaveAttribute("data-beat", "0");
+  const countdown = Promise.all(["3", "2", "1"].map((n) => seen(page, "[data-count]", n)));
   await show(page, "livedrop");
-  for (const count of ["3", "2", "1"]) await seen(page, "[data-count]", count);
+  await countdown;
   await expect(scene(page, "livedrop")).toHaveAttribute("data-beat", "done");
   await expect(scene(page, "livedrop").locator("img")).toHaveCSS("opacity", "1");
 });
 
 test("the raytracer picture renders line by line", async ({ page }) => {
+  // Short enough that the picture can't start before the test is watching.
+  await page.setViewportSize({ width: page.viewportSize()!.width, height: 260 });
   await page.goto("/projects/raytracer");
   const picture = page.locator("[data-case-header] [data-scene]");
+  const rendering = page.waitForSelector('[data-scene="render"][data-beat="1"]');
   await picture.evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
-  await expect(picture).toHaveAttribute("data-beat", "1");
+  await rendering;
   await expect(picture).toHaveAttribute("data-beat", "done");
 });
 
@@ -84,6 +89,18 @@ test("filtered projects slide in", async ({ page }) => {
   await page.goto("/projects");
   await page.getByRole("button", { name: "Systems" }).click();
   expect(await animationOn(page, "section[aria-labelledby=filtered-projects] .motion-rise")).toBe("rise");
+});
+
+test("a card picked up many times still passes under the top bar", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  const onTop = await page.locator("[data-pile] a").first().evaluate((card) => {
+    (card as HTMLElement).style.zIndex = "999";
+    scrollTo({ top: card.getBoundingClientRect().top + scrollY - 10, behavior: "instant" });
+    const box = card.getBoundingClientRect();
+    return document.elementFromPoint(box.left + box.width / 2, 40)?.closest("header") !== null;
+  });
+  expect(onTop).toBe(true);
 });
 
 test.describe("project pile", () => {

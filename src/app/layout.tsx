@@ -1,9 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { site } from "@/data/site";
-import { satoshi } from "@/fonts";
+import { spaceGrotesk } from "@/fonts";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
-import PageBackground from "@/components/PageBackground";
 import SiteFooter from "@/components/SiteFooter";
 import SkipLink from "@/components/SkipLink";
 import MotionProvider from "@/components/motion/MotionProvider";
@@ -52,7 +51,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#121214",
+  themeColor: "#0c2f33",
   colorScheme: "dark",
 };
 
@@ -62,15 +61,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={satoshi.variable}>
+    <html lang="en" className={spaceGrotesk.variable}>
 
       <body className="font-sans antialiased">
         <MotionProvider>
         <SkipLink />
         <Navbar />
         <div className="relative min-h-screen overflow-x-clip">
-          <PageBackground />
-          <main id="main" tabIndex={-1} className="relative pb-20 pt-32 outline-none">
+          <main id="main" tabIndex={-1} className="relative pb-20 outline-none">
             {children}
           </main>
           <SiteFooter />

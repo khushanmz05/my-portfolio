@@ -1,29 +1,25 @@
 @import "tailwindcss";
 
-:root {
-  color-scheme: dark;
-}
-
 @theme {
-  --color-bg: #121214;
-  --color-surface: #18181b;
-  --color-surface-2: #1d1d22;
-  --color-inset: #0f0f12;
-  --color-line: #2a2a31;
-  --color-line-strong: #3f3f46;
-  --color-fg: #f3f3f5;
-  --color-fg-2: #d4d4d8;
-  --color-fg-3: #a1a1aa;
-  --color-muted: #8b8b95;
-  --color-accent: #8b7cf6;
-  --color-accent-text: #a99cff;
-  --color-accent-strong: #6e5ae6;
-  --color-accent-strong-hover: #5f4bd8;
-  --color-ok: #7fe0c3;
+  --color-bg: #0c2f33;
+  --color-card: #1a4a4f;
+  /* Decorative dividers only: too faint to mark a control. */
+  --color-line: #2c6166;
+  --color-ink: #fbf6e6;
+  --color-mute: #b9d2cd;
+  --color-fill: #f4b63a;
+  --color-on-fill: #10292b;
+
+  --color-term: #0b1512;
+  --color-term-ink: #d8efe4;
+  --color-term-accent: #ffb454;
+  --color-board-light: #fbeed6;
+  --color-board-dark: #b58863;
+  --color-board-piece: #2b190f;
 }
 
 @theme inline {
-  --font-sans: var(--font-satoshi), ui-sans-serif, system-ui, -apple-system,
+  --font-sans: var(--font-space-grotesk), ui-sans-serif, system-ui, -apple-system,
     "Segoe UI", sans-serif;
 }
 
@@ -35,8 +31,20 @@
   margin-block: -0.75rem;
 }
 
+/* An underline that sits under the text, not under the tap target. */
+@utility link-line {
+  background: linear-gradient(
+      var(--line-color, currentColor),
+      var(--line-color, currentColor)
+    )
+    0 calc(50% + 0.8em) / 100% 2px no-repeat;
+}
+
 html {
+  color-scheme: dark;
   scroll-behavior: smooth;
+  /* Keeps focused links and #work clear of the sticky top bar. */
+  scroll-padding-top: 5.5rem;
 }
 
 p,
@@ -52,20 +60,78 @@ h3 {
 
 body {
   background: var(--color-bg);
-  color: var(--color-fg);
+  color: var(--color-ink);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: var(--color-accent-strong);
-  color: #ffffff;
+  background: var(--color-fill);
+  color: var(--color-on-fill);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-accent-text);
+  outline: 2px solid var(--color-fill);
   outline-offset: 3px;
+}
+
+/* Surfaces painted in a project's own colours. Set them with themeVars(). */
+.themed {
+  background: var(--p-bg);
+  color: var(--p-ink);
+}
+
+.themed :focus-visible {
+  outline-color: currentColor;
+}
+
+/* The top bar borrows the colours of the project beneath it (see Navbar). */
+.top-bar {
+  background: var(--bar-bg, var(--color-bg));
+  color: var(--bar-ink, var(--color-ink));
+}
+
+.top-bar-row :focus-visible {
+  outline-color: currentColor;
+}
+
+.chessboard {
+  background: conic-gradient(
+      var(--color-board-dark) 25%,
+      var(--color-board-light) 0 50%,
+      var(--color-board-dark) 0 75%,
+      var(--color-board-light) 0
+    )
+    0 0 / 25% 25%;
+}
+
+.fix-word {
+  display: inline-block;
+  transform-origin: 4% 88%;
+}
+
+/* Scenes. data-beat counts up from 0 (waiting off screen) to "done". */
+[data-scene="join"]:not([data-beat="done"]) img:first-of-type {
+  --from: -50%;
+  clip-path: inset(0 50% 0 0);
+}
+
+[data-scene="join"]:not([data-beat="done"]) img:last-of-type {
+  --from: 50%;
+  clip-path: inset(0 0 0 50%);
+}
+
+[data-scene="join"][data-beat="0"] img {
+  translate: var(--from);
+}
+
+[data-scene="drop"]:is([data-beat="0"], [data-beat="1"], [data-beat="2"], [data-beat="3"]) img {
+  opacity: 0;
+}
+
+[data-scene="render"][data-beat="0"] img {
+  clip-path: inset(0 0 100% 0);
 }
 
 @keyframes rise {
@@ -81,6 +147,85 @@ body {
   }
 }
 
+@keyframes fix-word {
+  0% {
+    rotate: 0deg;
+  }
+  16% {
+    rotate: 13deg;
+    animation-timing-function: ease-in-out;
+  }
+  26% {
+    rotate: 7deg;
+  }
+  36%,
+  72% {
+    rotate: 10deg;
+    animation-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+}
+
+@keyframes deal {
+  from {
+    translate: 50vw -50vh;
+    rotate: 40deg;
+  }
+}
+
+@keyframes draw-line {
+  from {
+    background-size: 0 2px;
+  }
+}
+
+@keyframes join {
+  from {
+    translate: var(--from);
+  }
+}
+
+@keyframes count {
+  from {
+    opacity: 0.2;
+  }
+}
+
+@keyframes drop {
+  0% {
+    transform: translateY(-130%) rotate(-5deg);
+    animation-timing-function: cubic-bezier(0.55, 0, 0.9, 0.5);
+  }
+  50% {
+    transform: none;
+    animation-timing-function: ease-out;
+  }
+  68% {
+    transform: translateY(-7%) rotate(1.2deg);
+    animation-timing-function: ease-in;
+  }
+  84% {
+    transform: none;
+  }
+}
+
+@keyframes render {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+
+@keyframes scan {
+  from {
+    transform: none;
+  }
+  to {
+    transform: translateY(100%);
+  }
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .page-enter {
     animation: page-enter 0.32s cubic-bezier(0.16, 1, 0.3, 1) both;
@@ -89,17 +234,42 @@ body {
   .motion-rise {
     animation: rise 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
   }
+
+  .fix-word {
+    animation: fix-word 1.7s 1.15s;
+  }
+
+  .deal {
+    animation: deal 0.75s cubic-bezier(0.2, 0.9, 0.25, 1) backwards;
+  }
+
+  .link-line:hover {
+    animation: draw-line 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  [data-scene="join"][data-beat="1"] img {
+    animation: join 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  [data-count] {
+    animation: count 0.18s;
+  }
+
+  [data-scene="drop"][data-beat="4"] img {
+    animation: drop 0.85s;
+  }
+
+  [data-scene="render"][data-beat="1"] img {
+    animation: render 1.7s steps(34) both;
+  }
+
+  .scan {
+    animation: scan 1.7s steps(34) both;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
-  }
-
-  .motion-safe-transform,
-  .motion-safe-transform * {
-    transform: none !important;
-    transition-property: color, background-color, border-color, opacity,
-      text-decoration-color !important;
   }
 }

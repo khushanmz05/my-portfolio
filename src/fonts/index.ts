@@ -1,8 +1,7 @@
-import localFont from "next/font/local";
+import { Space_Grotesk } from "next/font/google";
 
-export const satoshi = localFont({
-  src: "./Satoshi-Variable.woff2",
-  variable: "--font-satoshi",
-  weight: "300 900",
-  display: "swap",
+// Downloaded at build time and served from this site.
+export const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  variable: "--font-space-grotesk",
 });

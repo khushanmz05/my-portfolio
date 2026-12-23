@@ -42,14 +42,14 @@ export default function Experience() {
   return (
     <>
 
-      <Container>
+      <Container className="pt-12 md:pt-16">
 
         <div className="relative max-w-3xl">
           <header className="max-w-2xl">
-            <h1 className="text-4xl font-semibold tracking-tight md:text-5xl">
+            <h1 className="text-5xl font-bold tracking-tight md:text-6xl">
               Experience
             </h1>
-            <p className="mt-5 text-base leading-7 text-fg-3 md:text-lg">
+            <p className="mt-5 text-base leading-7 text-mute md:text-lg">
               Six months of IT support in Tete, Mozambique — the job that taught
               me to debug with someone standing over my shoulder.
             </p>
@@ -73,29 +73,29 @@ export default function Experience() {
                   </div>
 
                   <div>
-                    <h2 className="text-2xl font-semibold tracking-tight text-white">
+                    <h2 className="text-2xl font-bold tracking-tight text-ink">
                       {item.role}
                     </h2>
-                    <p className="mt-1 text-sm font-medium text-fg-2">
+                    <p className="mt-1 text-sm font-medium text-ink">
                       {item.company}, {item.location}
                     </p>
                   </div>
                 </div>
 
-                <span className="text-sm text-muted">{item.dates}</span>
+                <span className="text-sm text-mute">{item.dates}</span>
               </div>
 
-              <p className="mt-6 text-base leading-7 text-fg-3">
+              <p className="mt-6 text-base leading-7 text-mute">
                 {item.summary}
               </p>
 
               <div className="mt-6 border-t border-line pt-5">
-                <p className="text-sm font-medium text-muted">What I did</p>
+                <p className="text-sm font-medium text-mute">What I did</p>
 
-                <ul className="mt-4 space-y-3 text-sm leading-6 text-fg-3 md:text-base">
+                <ul className="mt-4 space-y-3 text-sm leading-6 text-mute md:text-base">
                   {item.highlights.map((highlight) => (
                     <li key={highlight} className="flex gap-3">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" />
+                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-fill" />
                       <span>{highlight}</span>
                     </li>
                   ))}

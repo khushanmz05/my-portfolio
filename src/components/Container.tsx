@@ -12,8 +12,8 @@ export default function Container({
   as: Tag = "div",
 }: ContainerProps) {
   return (
-    <Tag className="w-full px-6 md:px-10 lg:px-16">
-      <div className={`mx-auto w-full max-w-6xl ${className}`.trim()}>
+    <Tag className="w-full px-6 md:px-10">
+      <div className={`mx-auto w-full max-w-7xl ${className}`.trim()}>
         {children}
       </div>
     </Tag>

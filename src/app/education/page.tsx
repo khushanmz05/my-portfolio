@@ -43,14 +43,14 @@ export default function Education() {
   return (
     <>
 
-      <Container>
+      <Container className="pt-12 md:pt-16">
 
         <div className="relative max-w-3xl">
           <div className="mb-16 max-w-2xl">
-            <h1 className="text-4xl font-semibold tracking-tight md:text-5xl">
+            <h1 className="text-5xl font-bold tracking-tight md:text-6xl">
               Education
             </h1>
-            <p className="mt-5 max-w-[50ch] text-base leading-7 text-fg-3 md:text-lg">
+            <p className="mt-5 max-w-[50ch] text-base leading-7 text-mute md:text-lg">
               My academic path from secondary school to a software engineering
               degree focused on full-stack development, AI and systems
               fundamentals.
@@ -63,11 +63,11 @@ export default function Education() {
                 key={item.school}
                 className="relative mb-12 last:mb-0"
               >
-                <span className="absolute -left-[41px] top-1.5 flex h-4 w-4 items-center justify-center rounded-full border border-accent-strong bg-bg">
-                  <span className="h-1.5 w-1.5 rounded-full bg-accent-strong" />
+                <span className="absolute -left-[41px] top-1.5 flex h-4 w-4 items-center justify-center rounded-full border border-fill bg-bg">
+                  <span className="h-1.5 w-1.5 rounded-full bg-fill" />
                 </span>
 
-                <div className="rounded-[20px] border border-line bg-surface p-8">
+                <div className="rounded-3xl bg-card p-8">
                   <div className="mb-4 flex items-center gap-4">
                     <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center overflow-hidden rounded-full border border-line bg-white">
                       <Image
@@ -80,27 +80,27 @@ export default function Education() {
                     </div>
 
                     <div className="flex flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-                      <h2 className="text-xl font-semibold text-white">
+                      <h2 className="text-xl font-bold text-ink">
                         <a
                           href={item.url}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="tap transition hover:text-accent-text"
+                          className="tap transition hover:text-fill"
                         >
                           {item.school}
                         </a>
                       </h2>
-                      <span className="text-sm text-muted">
+                      <span className="text-sm text-mute">
                         {item.years}
                       </span>
                     </div>
                   </div>
 
-                  <p className="mb-3 text-sm font-medium text-fg-2">
+                  <p className="mb-3 text-sm font-medium text-ink">
                     {item.degree}
                   </p>
 
-                  <p className="max-w-[50ch] text-sm leading-6 text-fg-3 md:text-base">
+                  <p className="max-w-[50ch] text-sm leading-6 text-mute md:text-base">
                     {item.description}
                   </p>
                 </div>

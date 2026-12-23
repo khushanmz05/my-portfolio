@@ -5,6 +5,7 @@ import { buttonStyles } from "@/components/ButtonLink";
 import ProjectCard from "@/components/ProjectCard";
 import ProjectRow from "@/components/ProjectRow";
 import FlagshipCard from "@/components/FlagshipCard";
+import FadeIn from "@/components/motion/FadeIn";
 import {
   categories,
   featuredProjects,
@@ -51,10 +52,10 @@ export default function ProjectsExplorer() {
                 setFilter(category);
                 setShowAll(false);
               }}
-              className={`min-h-11 rounded-full border px-4 py-2 text-sm font-medium transition ${
+              className={`min-h-11 rounded-xl px-4 py-2 font-medium transition motion-safe:active:scale-[0.97] ${
                 active
-                  ? "border-accent-strong bg-accent-strong text-white"
-                  : "border-line bg-surface text-fg-3 hover:border-accent/40 hover:text-white"
+                  ? "bg-fill text-on-fill"
+                  : "bg-card text-ink hover:text-fill"
               }`}
             >
               {category}
@@ -69,11 +70,11 @@ export default function ProjectsExplorer() {
             <div>
               <h2
                 id="flagship-project"
-                className="text-2xl font-semibold tracking-tight"
+                className="text-3xl font-bold tracking-tight"
               >
                 Flagship
               </h2>
-              <p className="mt-2 text-sm text-fg-3">
+              <p className="mt-2 text-sm text-mute">
                 The project that best shows how I work.
               </p>
             </div>
@@ -88,15 +89,15 @@ export default function ProjectsExplorer() {
           <section aria-labelledby="also-featured" className="mt-16">
             <h2
               id="also-featured"
-              className="text-2xl font-semibold tracking-tight"
+              className="text-3xl font-bold tracking-tight"
             >
               Also featured
             </h2>
-            <p className="mt-2 text-sm text-fg-3">
+            <p className="mt-2 text-sm text-mute">
               Three more across AI, full-stack and product work.
             </p>
 
-            <div className="mt-6 grid gap-6 md:grid-cols-3">
+            <div className="mt-6 grid gap-6 lg:grid-cols-3">
               {alsoFeatured.map((project) => (
                 <ProjectCard key={project.slug} project={project} />
               ))}
@@ -107,11 +108,11 @@ export default function ProjectsExplorer() {
             <div>
               <h2
                 id="more-projects"
-                className="text-2xl font-semibold tracking-tight"
+                className="text-3xl font-bold tracking-tight"
               >
                 More projects
               </h2>
-              <p className="mt-2 text-sm text-fg-3">
+              <p className="mt-2 text-sm text-mute">
                 Smaller builds, coursework and experiments across the stack.
               </p>
             </div>
@@ -144,11 +145,11 @@ export default function ProjectsExplorer() {
             <div>
               <h2
                 id="filtered-projects"
-                className="text-2xl font-semibold tracking-tight"
+                className="text-3xl font-bold tracking-tight"
               >
                 {filter}
               </h2>
-              <p className="mt-2 text-sm text-fg-3">
+              <p className="mt-2 text-sm text-mute">
                 {filtered.length}{" "}
                 {filtered.length === 1 ? "project" : "projects"} in this
                 discipline.
@@ -157,15 +158,18 @@ export default function ProjectsExplorer() {
             <button
               type="button"
               onClick={() => setFilter("All")}
-              className="tap text-sm font-medium text-accent-text transition hover:text-white"
+              className="tap text-sm font-medium text-fill transition hover:text-ink"
             >
               Clear filter
             </button>
           </div>
 
           <div className="mt-6 border-t border-line">
-            {filtered.map((project) => (
-              <ProjectRow key={project.slug} project={project} />
+            {/* The filter in the key replays the slide for every new set. */}
+            {filtered.map((project, index) => (
+              <FadeIn key={`${filter}-${project.slug}`} delay={Math.min(index, 8) * 45}>
+                <ProjectRow project={project} />
+              </FadeIn>
             ))}
           </div>
         </section>

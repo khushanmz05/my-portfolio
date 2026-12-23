@@ -1,11 +1,10 @@
 import { test, expect } from "@playwright/test";
 
-test("home Livedrop row links to the live site", async ({ page }) => {
+test("home Livedrop band links to the live site", async ({ page }) => {
   await page.goto("/");
-  const row = page.locator("#work a", { hasText: "Livedrop" });
+  const row = page.locator('[data-band="livedrop"] a').first();
   await expect(row).toHaveAttribute("href", "https://livedrop.vercel.app");
-  await expect(row).toContainText("Live site");
-  await expect(row).not.toContainText("Case study");
+  await expect(row).toHaveText("Open the live site");
 });
 
 for (const route of ["/", "/projects", "/projects/dashboard"]) {

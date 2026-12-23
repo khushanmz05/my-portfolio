@@ -40,11 +40,11 @@ export default function About() {
   return (
     <>
 
-      <Container>
+      <Container className="pt-12 md:pt-16">
 
         <div className="relative max-w-3xl">
           <header className="flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-8">
-            <div className="relative aspect-[4/5] w-28 shrink-0 overflow-hidden rounded-[20px] border border-line bg-surface sm:w-40">
+            <div className="relative aspect-[4/5] w-28 shrink-0 overflow-hidden rounded-3xl bg-card sm:w-40">
               <Image
                 src="/Image-portrait.jpeg"
                 alt="Khushan Kanakrai"
@@ -56,17 +56,17 @@ export default function About() {
             </div>
 
             <div className="sm:pt-2">
-              <h1 className="text-4xl font-semibold tracking-tight md:text-5xl">
+              <h1 className="text-5xl font-bold tracking-tight md:text-6xl">
                 Khushan Kanakrai
               </h1>
-              <p className="mt-3 max-w-md text-sm leading-6 text-muted md:text-base">
+              <p className="mt-3 max-w-md text-sm leading-6 text-mute md:text-base">
                 Software engineering student at Epitech Barcelona. Portuguese,
                 English and French.
               </p>
             </div>
           </header>
 
-          <p className="mt-10 max-w-2xl text-xl leading-9 text-fg-2 md:text-2xl md:leading-10">
+          <p className="mt-10 max-w-2xl text-xl leading-9 text-ink md:text-2xl md:leading-10">
             I came to software through hardware. Before I was writing React or
             running local models, I was reinstalling Windows, configuring
             printers and tracing why a client&apos;s network had dropped. That
@@ -80,7 +80,7 @@ export default function About() {
                 key={place.name}
                 className="border-b border-line py-8 md:grid md:grid-cols-[160px_1fr] md:gap-8"
               >
-                <h2 className="text-2xl font-semibold tracking-tight">
+                <h2 className="text-2xl font-bold tracking-tight">
                   {place.name}
                 </h2>
 
@@ -90,8 +90,8 @@ export default function About() {
                       key={paragraph}
                       className={
                         index === place.paragraphs.length - 1
-                          ? "text-base leading-7 text-fg-2"
-                          : "text-base leading-7 text-fg-3"
+                          ? "text-base leading-7 text-ink"
+                          : "text-base leading-7 text-mute"
                       }
                     >
                       {paragraph}
@@ -103,8 +103,8 @@ export default function About() {
           </div>
 
           <section className="mt-16">
-            <h2 className="text-2xl font-semibold tracking-tight">Now</h2>
-            <p className="mt-3 max-w-xl text-base leading-7 text-fg-3">
+            <h2 className="text-2xl font-bold tracking-tight">Now</h2>
+            <p className="mt-3 max-w-xl text-base leading-7 text-mute">
               I&apos;m studying at Epitech Barcelona, building Sensai and other
               local-first AI tools. I&apos;m looking for a full-stack or AI
               engineering internship where I can keep shipping.
@@ -117,7 +117,7 @@ export default function About() {
               </ButtonLink>
             </div>
 
-            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-fg-3">
+            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-mute">
               {socials
                 .filter((social) => social.external)
                 .map((social) => (
@@ -126,7 +126,7 @@ export default function About() {
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="tap underline decoration-line-strong underline-offset-4 transition hover:text-white hover:decoration-accent"
+                    className="tap underline decoration-fill underline-offset-4 transition hover:text-fill"
                   >
                     {social.label}
                   </a>
@@ -134,7 +134,7 @@ export default function About() {
               <a
                 href={site.cvPath}
                 download
-                className="tap underline decoration-line-strong underline-offset-4 transition hover:text-white hover:decoration-accent"
+                className="tap underline decoration-fill underline-offset-4 transition hover:text-fill"
               >
                 CV
               </a>

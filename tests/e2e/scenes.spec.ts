@@ -9,12 +9,21 @@ const show = (page: Page, slug: string) =>
     .locator(`[data-band="${slug}"]`)
     .evaluate((el) => el.scrollIntoView({ block: "center", behavior: "instant" }));
 
-/** Waits for text that is only on screen briefly, checking on every frame. */
-const seen = (page: Page, selector: string, text: string) =>
-  page.waitForFunction(
-    ([selector, text]) => document.querySelector(selector)?.textContent === text,
-    [selector, text],
-  );
+/**
+ * Notes every text the element shows from now on. Some are only on screen
+ * briefly, so looking for them from outside can miss one on a busy machine.
+ */
+async function record(page: Page, slug: string, selector: string) {
+  await scene(page, slug).evaluate((el, selector) => {
+    const shown: string[] = [];
+    Object.assign(window, { shown });
+    new MutationObserver(() => {
+      const text = el.querySelector(selector)?.textContent;
+      if (text && text !== shown.at(-1)) shown.push(text);
+    }).observe(el, { attributes: true, childList: true, characterData: true, subtree: true });
+  }, selector);
+  return () => page.evaluate(() => (window as unknown as { shown: string[] }).shown);
+}
 
 const animationOn = (page: Page, selector: string) =>
   page.locator(selector).first().evaluate((el) => getComputedStyle(el).animationName);
@@ -37,11 +46,11 @@ test("Sensai types its conversation, then stays finished", async ({ page }) => {
 test("MyTorch plays its game to checkmate", async ({ page }) => {
   await page.goto("/");
   await expect(scene(page, "mytorch")).toHaveAttribute("data-beat", "0");
-  const check = seen(page, "[data-verdict]", "Check");
+  const verdicts = await record(page, "mytorch", "[data-verdict]");
   await show(page, "mytorch");
   const verdict = scene(page, "mytorch").locator("[data-verdict]");
-  await check;
   await expect(verdict).toHaveText("Checkmate");
+  expect((await verdicts()).slice(-3)).toEqual(["Check", "Nothing", "Checkmate"]);
 });
 
 test("Dashboard's halves join into one picture", async ({ page }) => {
@@ -55,10 +64,10 @@ test("Dashboard's halves join into one picture", async ({ page }) => {
 test("Livedrop counts down, then drops", async ({ page }) => {
   await page.goto("/");
   await expect(scene(page, "livedrop")).toHaveAttribute("data-beat", "0");
-  const countdown = Promise.all(["3", "2", "1"].map((n) => seen(page, "[data-count]", n)));
+  const countdown = await record(page, "livedrop", "[data-count]");
   await show(page, "livedrop");
-  await countdown;
   await expect(scene(page, "livedrop")).toHaveAttribute("data-beat", "done");
+  expect(await countdown()).toEqual(["3", "2", "1"]);
   await expect(scene(page, "livedrop").locator("img")).toHaveCSS("opacity", "1");
 });
 

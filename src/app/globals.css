@@ -106,6 +106,18 @@ body {
     0 0 / 25% 25%;
 }
 
+.bar {
+  transform-origin: bottom;
+}
+
+[data-scene="bars"]:not([data-beat="done"]) [data-top] {
+  visibility: hidden;
+}
+
+[data-scene="bars"][data-beat="0"] .bar {
+  transform: scaleY(0);
+}
+
 .fix-word {
   display: inline-block;
   transform-origin: 4% 88%;
@@ -217,6 +229,12 @@ body {
   }
 }
 
+@keyframes grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
 @keyframes scan {
   from {
     transform: none;
@@ -261,6 +279,10 @@ body {
 
   [data-scene="render"][data-beat="1"] img {
     animation: render 1.7s steps(34) both;
+  }
+
+  [data-scene="bars"][data-beat="1"] .bar {
+    animation: grow 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
   }
 
   .scan {

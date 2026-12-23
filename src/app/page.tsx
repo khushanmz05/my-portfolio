@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import BehindTheCommits from "@/components/BehindTheCommits";
 import ButtonLink from "@/components/ButtonLink";
 import Container from "@/components/Container";
 import ProjectBand from "@/components/ProjectBand";
@@ -13,6 +14,9 @@ const pile = ["livedrop", "dashboard", "zappy"]
 
 const linkClasses =
   "tap link-line font-bold transition-colors [--line-color:var(--color-fill)] hover:text-fill";
+
+/** Rebuilds the page at most once a day, which keeps the commit figures current. */
+export const revalidate = 86400;
 
 export default function Home() {
   return (
@@ -66,6 +70,8 @@ export default function Home() {
           />
         ))}
       </div>
+
+      <BehindTheCommits />
 
       <section className="pt-20 lg:pt-28">
         <Container className="flex flex-col gap-10 lg:flex-row lg:items-end lg:justify-between">

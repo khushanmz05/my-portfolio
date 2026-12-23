@@ -16,18 +16,18 @@ export default function OpengraphImage() {
           flexDirection: "column",
           justifyContent: "flex-end",
           padding: 80,
-          background: "#121214",
-          color: "#F3F3F5",
+          background: "#0c2f33",
+          color: "#fbf6e6",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 28, color: "#8B8B95" }}>
-          <div style={{ width: 14, height: 14, borderRadius: 7, background: "#8B7CF6" }} />
+        <div style={{ display: "flex", alignItems: "center", gap: 14, fontSize: 28, color: "#b9d2cd" }}>
+          <div style={{ width: 14, height: 14, borderRadius: 7, background: "#f4b63a" }} />
           Software Engineering Portfolio
         </div>
         <div style={{ fontSize: 96, fontWeight: 600, letterSpacing: -3, marginTop: 24 }}>
           {site.name}
         </div>
-        <div style={{ fontSize: 34, color: "#A1A1AA", marginTop: 24, maxWidth: 900 }}>
+        <div style={{ fontSize: 34, color: "#b9d2cd", marginTop: 24, maxWidth: 900 }}>
           Full-stack and AI projects from a Software Engineering student at Epitech Barcelona.
         </div>
       </div>

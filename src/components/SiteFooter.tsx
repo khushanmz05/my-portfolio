@@ -14,10 +14,10 @@ export default function SiteFooter() {
         <div className="border-t border-line py-10">
       <div className="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-lg font-medium text-fg">
+          <p className="text-lg font-medium text-ink">
             Let&apos;s build something useful.
           </p>
-          <p className="mt-1 text-sm text-fg-3">
+          <p className="mt-1 text-sm text-mute">
             Based in Spain. Open to full-stack and AI engineering internships.
           </p>
         </div>
@@ -30,7 +30,7 @@ export default function SiteFooter() {
                 href={link.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="tap text-fg-2 transition hover:text-accent-text"
+                className="tap text-ink transition hover:text-fill"
               >
                 {link.label}
               </a>
@@ -39,7 +39,7 @@ export default function SiteFooter() {
                 key={link.label}
                 href={link.href}
                 download={link.download || undefined}
-                className="tap text-fg-2 transition hover:text-accent-text"
+                className="tap text-ink transition hover:text-fill"
               >
                 {link.label}
               </a>
@@ -48,9 +48,9 @@ export default function SiteFooter() {
         </div>
       </div>
 
-      <div className="mt-10 flex flex-col gap-2 text-xs text-muted sm:flex-row sm:items-center sm:justify-between">
+      <div className="mt-10 flex flex-col gap-2 text-xs text-mute sm:flex-row sm:items-center sm:justify-between">
         <p>© {new Date().getFullYear()} {site.name}</p>
-        <Link href="/" className="tap transition hover:text-accent-text">
+        <Link href="/" className="tap transition hover:text-fill">
           Khushan Kanakrai, Software Engineering
         </Link>
       </div>

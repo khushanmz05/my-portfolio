@@ -36,13 +36,13 @@ test("dashboard has no live link", () => {
 test("primaryLink prefers case study", () => {
   expect(primaryLink(getProject("sensai")!)).toEqual({
     href: "/projects/sensai",
-    label: "Case study",
+    label: "Read how it works",
     external: false,
   });
 });
 
 test("primaryLink falls back to live", () => {
-  expect(primaryLink(getProject("livedrop")!)?.label).toBe("Live site");
+  expect(primaryLink(getProject("livedrop")!)?.label).toBe("Open the live site");
 });
 
 test("primaryLink falls back to repo", () => {

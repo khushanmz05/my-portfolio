@@ -4,10 +4,10 @@ import { mainRoutes } from "./routes";
 test.describe("phone layout", () => {
   test.use({ viewport: { width: 390, height: 844 } });
 
-  test("home portrait is at most 420px tall", async ({ page }) => {
+  test("home portrait stays small", async ({ page }) => {
     await page.goto("/");
-    const box = await page.locator('img[src*="Image.jpeg"], img[srcset*="Image.jpeg"]').first().boundingBox();
-    expect(box!.height).toBeLessThanOrEqual(420);
+    const box = await page.locator('img[alt="Khushan Kanakrai"]').first().boundingBox();
+    expect(box!.height).toBeLessThanOrEqual(100);
   });
 
   for (const route of mainRoutes) {

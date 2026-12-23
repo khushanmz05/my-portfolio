@@ -3,7 +3,8 @@ import type { ReactNode } from "react";
 
 type ButtonLinkProps = {
   href: string;
-  variant?: "primary" | "secondary";
+  /** "project" borrows the colours of the themed surface it sits on. */
+  variant?: "primary" | "secondary" | "project";
   external?: boolean;
   download?: boolean;
   children: ReactNode;
@@ -11,11 +12,12 @@ type ButtonLinkProps = {
 };
 
 const base =
-  "inline-flex min-h-11 items-center justify-center rounded-full px-6 text-sm font-medium transition-colors";
+  "inline-flex min-h-12 items-center justify-center rounded-xl px-6 font-bold transition motion-safe:active:scale-[0.97]";
 
 export const buttonStyles = {
-  primary: `${base} bg-accent-strong text-white hover:bg-accent-strong-hover`,
-  secondary: `${base} border border-line bg-surface text-fg hover:border-accent/40 hover:bg-surface-2`,
+  primary: `${base} bg-fill text-on-fill hover:bg-ink`,
+  secondary: `${base} bg-card text-ink hover:text-fill`,
+  project: `${base} bg-(--p-ink) text-(--p-bg) hover:underline`,
 };
 
 export default function ButtonLink({

@@ -6,28 +6,20 @@ export type ProjectCategory =
   | "Security"
   | "Data";
 
-export type CoverKind =
-  | "assistant"
-  | "dashboard"
-  | "drop"
-  | "chess"
-  | "crypto"
-  | "terminal"
-  | "arcade"
-  | "lander"
-  | "shooter"
-  | "hunter"
-  | "raycast"
-  | "todo"
-  | "train"
-  | "network"
-  | "ftp"
-  | "plazza"
-  | "circuit";
+/** Drawn stand-ins for projects with no screenshot. */
+export type CoverKind = "terminal" | "chessboard";
+
+/** How a project's picture arrives when its scene plays. */
+export type PictureScene = "join" | "drop" | "render";
 
 export type ProjectMetric = {
   value: string;
   label: string;
+};
+
+export type ProjectTheme = {
+  bg: string;
+  ink: string;
 };
 
 export function metricsSentence(metrics: ProjectMetric[]): string {
@@ -51,7 +43,7 @@ export type Project = {
   categories: ProjectCategory[];
   description: string;
   stack: string[];
-  cover: CoverKind;
+  cover?: CoverKind;
   image?: string;
   caseStudy?: string;
   live?: string;
@@ -60,6 +52,11 @@ export type Project = {
   featured?: boolean;
   school?: boolean;
   metrics?: ProjectMetric[];
+  /** Colours for surfaces that show this project. */
+  theme?: ProjectTheme;
+  /** Short description for the project's homepage band. */
+  pitch?: string;
+  scene?: PictureScene;
 };
 
 export const projects: Project[] = [
@@ -73,7 +70,6 @@ export const projects: Project[] = [
     description:
       "A local-first assistant built on Ollama with streaming chat, schema-validated JSON output, guarded file access, MCP tools, web search and a FastAPI web console.",
     stack: ["Python", "FastAPI", "Ollama", "SQLite", "MCP", "JSON Schema"],
-    cover: "assistant",
     caseStudy: "/projects/sensai",
     repo: "https://github.com/khushanmz05/Sensai",
     featured: true,
@@ -83,6 +79,10 @@ export const projects: Project[] = [
       { value: "56", label: "user stories" },
       { value: "Local", label: "model execution" },
     ],
+    cover: "terminal",
+    theme: { bg: "#0f1f1a", ink: "#e9f7ef" },
+    pitch:
+      "An AI assistant that runs on your own machine. I built the part that checks its answers and limits what it can touch.",
   },
   {
     slug: "dashboard",
@@ -94,7 +94,6 @@ export const projects: Project[] = [
     description:
       "A self-hosted dashboard for weather, GitHub activity and RSS feeds, with accounts, OAuth, per-user widgets, independent refresh timers and a Docker deployment.",
     stack: ["Node.js", "SQLite", "OAuth", "Docker", "Playwright", "Vanilla JS"],
-    cover: "dashboard",
     caseStudy: "/projects/dashboard",
     repo: "https://github.com/khushanmz05/Dashboard",
     featured: true,
@@ -104,6 +103,11 @@ export const projects: Project[] = [
       { value: "3", label: "integrated services" },
       { value: "100", label: "Lighthouse score" },
     ],
+    image: "/dashboard/signin.png",
+    scene: "join",
+    theme: { bg: "#dfe9d8", ink: "#1f2b26" },
+    pitch:
+      "Weather, GitHub and news in one place, with accounts and a Docker deployment.",
   },
   {
     slug: "livedrop",
@@ -115,10 +119,13 @@ export const projects: Project[] = [
     description:
       "A real-time product showcase with timed drops, countdown interactions and component-driven state, backed by Firebase and Firestore and built with Next.js, TypeScript and Tailwind CSS.",
     stack: ["Next.js", "TypeScript", "Firebase", "Firestore", "Tailwind CSS"],
-    cover: "drop",
     live: "https://livedrop.vercel.app",
     repo: "https://github.com/khushanmz05/livedrop",
     featured: true,
+    image: "/livedrop/home.png",
+    scene: "drop",
+    theme: { bg: "#d11a6e", ink: "#ffffff" },
+    pitch: "A shop for timed product drops that updates in real time.",
   },
   {
     slug: "zappy",
@@ -130,11 +137,11 @@ export const projects: Project[] = [
     description:
       "A network-driven game where AI clients compete to survive and grow on a shared map. I built the real-time GUI in C++ with SFML, rendering live game state received from the C server over a custom TCP protocol.",
     stack: ["C", "C++", "SFML", "TCP/IP", "Networking"],
-    cover: "network",
     image: "/zappy/zappy1.png",
     repo: "https://github.com/khushanmz05/Zappy.git",
     caseStudy: "/projects/zappy",
     school: true,
+    theme: { bg: "#3b5a10", ink: "#f4f9e6" },
   },
   {
     slug: "mytorch",
@@ -146,7 +153,6 @@ export const projects: Project[] = [
     description:
       "A dependency-free neural-network library with dense layers, dropout, Adam, early stopping and a chess-position classifier trained on more than 700,000 positions.",
     stack: ["Python", "NumPy", "Neural Networks", "Chess", "Benchmarking"],
-    cover: "chess",
     caseStudy: "/projects/mytorch",
     repo: "https://github.com/khushanmz05/MyTorch",
     featured: true,
@@ -156,6 +162,10 @@ export const projects: Project[] = [
       { value: "143k", label: "test positions" },
       { value: "0.0029ms", label: "per prediction" },
     ],
+    cover: "chessboard",
+    theme: { bg: "#f0d9b5", ink: "#3b2417" },
+    pitch:
+      "A neural network written from scratch. It reads a chess position and spots check or checkmate, with 85.43% accuracy on boards it has never seen.",
   },
   {
     slug: "raytracer",
@@ -167,11 +177,12 @@ export const projects: Project[] = [
     description:
       "A ray-tracing engine that generates realistic images by simulating the inverse path of light. I worked on the scene parser, converting scene-description files into structured data for the rendering pipeline.",
     stack: ["C++", "Scene Parsing", "OOP", "3D Rendering"],
-    cover: "raycast",
     image: "/raytracer/cover.jpg",
     repo: "https://github.com/khushanmz05/Raytracer.git",
     caseStudy: "/projects/raytracer",
     school: true,
+    scene: "render",
+    theme: { bg: "#23237a", ink: "#eef0ff" },
   },
   {
     slug: "mypgp",
@@ -183,7 +194,6 @@ export const projects: Project[] = [
     description:
       "A dependency-free Python implementation of XOR, AES, RSA and hybrid PGP modes, paired with a local browser workbench for composing and reversing cipher pipelines.",
     stack: ["Python", "AES", "RSA", "Cryptography", "HTML"],
-    cover: "crypto",
     repo: "https://github.com/khushanmz05/MyPGP",
     school: true,
   },
@@ -197,7 +207,6 @@ export const projects: Project[] = [
     description:
       "A C++ arcade platform that loads game and display libraries as shared objects through dlopen, with SDL2, SFML and ncurses renderers running Snake and Pac-Man.",
     stack: ["C++", "dlopen", "SDL2", "SFML", "ncurses"],
-    cover: "arcade",
     school: true,
   },
   {
@@ -210,7 +219,6 @@ export const projects: Project[] = [
     description:
       "A Deep Q-Network agent for Gymnasium's LunarLander, using experience replay, a target network and epsilon-greedy exploration to learn a stable landing policy.",
     stack: ["Python", "PyTorch", "Gymnasium", "DQN", "Reinforcement Learning"],
-    cover: "lander",
     school: true,
     metrics: [
       { value: "-168", label: "mean reward" },
@@ -228,7 +236,6 @@ export const projects: Project[] = [
     description:
       "A fast-paced 2D top-down shooter built with Python and Pygame, featuring AI-generated maps and mission briefings, four enemy types, four weapons, pickups and a two-phase boss.",
     stack: ["Python", "Pygame", "Groq API", "NumPy", "Game Logic"],
-    cover: "shooter",
     image: "/topdownshooter/topdownshooter.png",
     repo: "https://github.com/khushanmz05/Free-project",
   },
@@ -242,7 +249,6 @@ export const projects: Project[] = [
     description:
       "A recreation of the classic duck hunt with animated sprites, hit detection, score tracking and a timed round loop, built on CSFML.",
     stack: ["C", "CSFML", "Sprites", "Game Loop"],
-    cover: "hunter",
     image: "/duck_hunt.jpg",
     repoNote: "Epitech repository (private)",
     school: true,
@@ -257,7 +263,6 @@ export const projects: Project[] = [
     description:
       "A POSIX-style shell with command parsing, pipes, redirections, environment expansion, built-ins and process management, built without a shell library.",
     stack: ["C", "POSIX", "Pipes", "Process Control", "Parsing"],
-    cover: "terminal",
     repoNote: "Epitech repository (private)",
     school: true,
   },
@@ -271,7 +276,6 @@ export const projects: Project[] = [
     description:
       "A first-person raycasting engine with textured walls, sprite rendering, collision handling and a minimap, built from scratch with CSFML.",
     stack: ["C", "CSFML", "Raycasting", "Game Engine"],
-    cover: "raycast",
     image: "/wolf3db.jpg",
     repoNote: "Epitech repository (private)",
     school: true,
@@ -286,7 +290,6 @@ export const projects: Project[] = [
     description:
       "A Todoist-style task manager with a REST API, user authentication, task CRUD and a browser client, connected to a relational database.",
     stack: ["Node.js", "Express", "MySQL", "REST", "JavaScript"],
-    cover: "todo",
     image: "/todo.png",
     school: true,
   },
@@ -300,7 +303,6 @@ export const projects: Project[] = [
     description:
       "A data-analysis project exploring Spanish train schedules and station data, turning raw datasets into cleaned tables, route insights and visualisations.",
     stack: ["Python", "Pandas", "Data Analysis", "Visualisation"],
-    cover: "train",
     image: "/train.jpg",
     school: true,
   },
@@ -314,7 +316,6 @@ export const projects: Project[] = [
     description:
       "A client-server messaging platform with teams, channels, threads and direct messages, built around a custom binary protocol and event subscriptions.",
     stack: ["C++", "TCP/IP", "Sockets", "Protocol Design"],
-    cover: "network",
     repoNote: "Epitech repository (private)",
     school: true,
   },
@@ -328,7 +329,6 @@ export const projects: Project[] = [
     description:
       "An RFC 959-inspired FTP server supporting authentication, directory navigation, passive and active data transfers, listing, upload and download.",
     stack: ["C", "FTP", "Sockets", "RFC 959"],
-    cover: "ftp",
     repoNote: "Epitech repository (private)",
     school: true,
   },
@@ -342,7 +342,6 @@ export const projects: Project[] = [
     description:
       "A concurrent restaurant simulator with a reception process, kitchen processes, thread pools, IPC messaging and ingredient restocking.",
     stack: ["C++", "Threads", "IPC", "Process Management"],
-    cover: "plazza",
     repoNote: "Epitech repository (private)",
     school: true,
   },
@@ -356,7 +355,6 @@ export const projects: Project[] = [
     description:
       "A circuit simulator that parses .nts netlists and simulates inputs, clocks, gates and chipsets through an interactive command shell.",
     stack: ["C++", "OOP", "Parsing", "Simulation"],
-    cover: "circuit",
     repoNote: "Epitech repository (private)",
     school: true,
   },
@@ -380,17 +378,28 @@ export function getProject(slug: string) {
   return projects.find((project) => project.slug === slug);
 }
 
+/** CSS variables for a `themed` surface. Falls back to site colours. */
+export function themeVars(project: Project): {
+  "--p-bg": string;
+  "--p-ink": string;
+} {
+  return {
+    "--p-bg": project.theme?.bg ?? "var(--color-card)",
+    "--p-ink": project.theme?.ink ?? "var(--color-ink)",
+  };
+}
+
 export type PrimaryLink = {
   href: string;
-  label: "Case study" | "Live site" | "Repository";
+  label: "Read how it works" | "Open the live site" | "Repository";
   external: boolean;
 };
 
 export function primaryLink(project: Project): PrimaryLink | null {
   if (project.caseStudy)
-    return { href: project.caseStudy, label: "Case study", external: false };
+    return { href: project.caseStudy, label: "Read how it works", external: false };
   if (project.live)
-    return { href: project.live, label: "Live site", external: true };
+    return { href: project.live, label: "Open the live site", external: true };
   if (project.repo)
     return { href: project.repo, label: "Repository", external: true };
   return null;

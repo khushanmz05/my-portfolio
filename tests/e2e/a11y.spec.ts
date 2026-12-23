@@ -15,12 +15,11 @@ for (const route of mainRoutes) {
   });
 }
 
-test("active nav pill uses the strong accent", async ({ page }, info) => {
+test("the current page is marked in the top bar", async ({ page }, info) => {
   test.skip(info.project.name !== "desktop");
   await page.goto("/projects");
-  const bg = await page
-    .locator('header nav a[aria-current="page"]')
-    .first()
-    .evaluate((el) => getComputedStyle(el).backgroundColor);
-  expect(bg).toBe("rgb(110, 90, 230)");
+  const current = page.locator('header nav a[aria-current="page"]');
+  await expect(current).toHaveText("Projects");
+  const line = await current.evaluate((el) => getComputedStyle(el).borderBottomColor);
+  expect(line).not.toBe("rgba(0, 0, 0, 0)");
 });

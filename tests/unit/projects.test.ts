@@ -42,7 +42,8 @@ test("primaryLink prefers case study", () => {
 });
 
 test("primaryLink falls back to live", () => {
-  expect(primaryLink(getProject("livedrop")!)?.label).toBe("Open the live site");
+  const project = { ...getProject("livedrop")!, caseStudy: undefined };
+  expect(primaryLink(project)?.label).toBe("Open the live site");
 });
 
 test("primaryLink falls back to repo", () => {
@@ -59,4 +60,14 @@ test("primaryLink is null with nothing to link", () => {
 
 test("wolf3d uses its screenshot", () => {
   expect(getProject("wolf3d")!.image).toBe("/wolf3db.jpg");
+});
+
+test("raytracer says its repository is private instead of linking to a 404", () => {
+  const project = getProject("raytracer")!;
+  expect(project.repo).toBeUndefined();
+  expect(project.repoNote).toBe("Private repository");
+});
+
+test("every featured project has a case study", () => {
+  for (const p of featuredProjects) expect(p.caseStudy, p.slug).toBeTruthy();
 });

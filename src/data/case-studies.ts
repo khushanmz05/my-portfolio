@@ -124,6 +124,55 @@ export const caseStudies: CaseStudy[] = [
   ],
   },
   {
+    slug: "livedrop",
+    label: "Full-stack, Solo",
+    summary:
+      "A shop for timed product drops, with live stock, a countdown to each release and a Buy now checkout that can't sell the same last item twice.",
+    sections: [
+    {
+      label: "The project",
+      title: "A shop where timing matters",
+      body: "Livedrop is inspired by hype drops: limited stock that goes on sale at a set time. Every product has a drop time and a stock count. Before the drop it sits under Coming Soon with a countdown. After it, people can buy until the stock runs out.",
+    },
+    {
+      label: "My contribution",
+      title: "Everything, from the data to the interface",
+      bullets: [
+        "Built a product page that listens to Firestore, so stock changes appear without a reload.",
+        "Wrote the countdown that takes a drop from upcoming to live to ended.",
+        "Added accounts with Firebase Authentication and a cart that survives a reload.",
+        "Built an admin page to add, edit and delete products, or import many at once from a JSON file that is checked before anything is uploaded.",
+        "Added product search and a feed of the latest purchases to the homepage.",
+      ],
+      wide: true,
+    },
+    {
+      label: "The hard part",
+      title: "Two buyers, one item left",
+      body: "The stock on someone's screen can be out of date by the time they pay. Buy now runs a Firestore transaction that reads the current stock again, stops if nothing is left and otherwise takes one. If two people go for the last item together, only one purchase goes through.",
+    },
+    {
+      label: "What I would change",
+      title: "One checkout, on the server",
+      body: "The cart has its own checkout, which doesn't go through that transaction, so only Buy now protects the stock. I would move both to a single checkout on the server. Payment is simulated: the form checks the card details but never sends, stores or charges them.",
+    },
+  ],
+    focus: [
+    {
+      title: "Live data",
+      body: "Firestore listeners keep products and stock current on every open product page.",
+    },
+    {
+      title: "Safe stock",
+      body: "A transaction checks the stock again at the moment of purchase.",
+    },
+    {
+      title: "Simple admin",
+      body: "Products can be managed one at a time or imported together from a file.",
+    },
+  ],
+  },
+  {
     slug: "mytorch",
     label: "Machine learning, Team of 2",
     summary:

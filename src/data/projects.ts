@@ -119,6 +119,7 @@ export const projects: Project[] = [
     description:
       "A real-time product showcase with timed drops, countdown interactions and component-driven state, backed by Firebase and Firestore and built with Next.js, TypeScript and Tailwind CSS.",
     stack: ["Next.js", "TypeScript", "Firebase", "Firestore", "Tailwind CSS"],
+    caseStudy: "/projects/livedrop",
     live: "https://livedrop.vercel.app",
     repo: "https://github.com/khushanmz05/livedrop",
     featured: true,
@@ -178,7 +179,7 @@ export const projects: Project[] = [
       "A ray-tracing engine that generates realistic images by simulating the inverse path of light. I worked on the scene parser, converting scene-description files into structured data for the rendering pipeline.",
     stack: ["C++", "Scene Parsing", "OOP", "3D Rendering"],
     image: "/raytracer/cover.jpg",
-    repo: "https://github.com/khushanmz05/Raytracer.git",
+    repoNote: "Private repository",
     caseStudy: "/projects/raytracer",
     school: true,
     scene: "render",

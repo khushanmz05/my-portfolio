@@ -28,7 +28,7 @@ The first time you run the e2e tests, install the browser: `npx playwright insta
 
 ## Configuration
 
-- `NEXT_PUBLIC_SITE_URL`: the public URL used for canonical links, Open Graph and the sitemap. Defaults to `https://khushan-kanakrai.vercel.app`.
+- `NEXT_PUBLIC_SITE_URL`: the public URL used for canonical links, Open Graph and the sitemap. Defaults to `https://khushan-portfolio.vercel.app`.
 
 ## Motion
 

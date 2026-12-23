@@ -49,24 +49,26 @@ export default function CaseStudyLayout({
 
               <p className="mt-4 leading-7">{project.stack.join(", ")}</p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-5">
-                {project.live && (
-                  <ButtonLink href={project.live} variant="project" external>
-                    View live site
-                  </ButtonLink>
-                )}
-
-                {project.repo &&
-                  (project.live ? (
-                    <ThemedLink href={project.repo} external>
-                      View repository
-                    </ThemedLink>
-                  ) : (
-                    <ButtonLink href={project.repo} variant="project" external>
-                      View repository
+              {(project.live || project.repo) && (
+                <div className="mt-8 flex flex-wrap items-center gap-x-7 gap-y-5">
+                  {project.live && (
+                    <ButtonLink href={project.live} variant="project" external>
+                      View live site
                     </ButtonLink>
-                  ))}
-              </div>
+                  )}
+  
+                  {project.repo &&
+                    (project.live ? (
+                      <ThemedLink href={project.repo} external>
+                        View repository
+                      </ThemedLink>
+                    ) : (
+                      <ButtonLink href={project.repo} variant="project" external>
+                        View repository
+                      </ButtonLink>
+                    ))}
+                </div>
+              )}
 
               {!project.repo && project.repoNote && (
                 <p className="mt-4 text-sm">{project.repoNote}</p>

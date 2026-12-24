@@ -35,6 +35,11 @@ export default function ProjectBand({ project, flip }: ProjectBandProps) {
                 {link.label}
               </ThemedLink>
             )}
+            {project.live && project.live !== link?.href && (
+              <ThemedLink href={project.live} external>
+                Open the live site
+              </ThemedLink>
+            )}
             {project.repo && project.repo !== link?.href && (
               <ThemedLink href={project.repo} external>
                 Repository

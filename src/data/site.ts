@@ -1,6 +1,6 @@
 export const site = {
   name: "Khushan Kanakrai",
-  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://khushan-kanakrai.vercel.app",
+  url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://khushan-portfolio.vercel.app",
   email: "khushan.kanakrai5@gmail.com",
   cvPath: "/Khushan_Kanakrai_CV.pdf",
   tagline:

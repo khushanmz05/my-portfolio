@@ -1,10 +1,16 @@
 import { test, expect } from "@playwright/test";
 
-test("home Livedrop band links to the live site", async ({ page }) => {
+test("home Livedrop band links to its case study and the live site", async ({ page }) => {
   await page.goto("/");
-  const row = page.locator('[data-band="livedrop"] a').first();
-  await expect(row).toHaveAttribute("href", "https://livedrop.vercel.app");
-  await expect(row).toHaveText("Open the live site");
+  const band = page.locator('[data-band="livedrop"]');
+  await expect(band.getByRole("link", { name: "Read how it works" })).toHaveAttribute("href", "/projects/livedrop");
+  await expect(band.getByRole("link", { name: "Open the live site" })).toHaveAttribute("href", "https://livedrop.vercel.app");
+});
+
+test("raytracer shows a private note and no repository link", async ({ page }) => {
+  await page.goto("/projects/raytracer");
+  await expect(page.locator("main").getByText("Private repository")).toBeVisible();
+  await expect(page.locator('main a[href*="github.com"]')).toHaveCount(0);
 });
 
 for (const route of ["/", "/projects", "/projects/dashboard"]) {

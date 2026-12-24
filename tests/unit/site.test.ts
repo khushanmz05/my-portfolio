@@ -1,5 +1,9 @@
 import { site, socials } from "@/data/site";
 
+test("the site points search engines and link previews at its real address", () => {
+  expect(site.url).toBe("https://khushan-portfolio.vercel.app");
+});
+
 test("socials are GitHub, LinkedIn, Email in order", () => {
   expect(socials.map((s) => s.label)).toEqual(["GitHub", "LinkedIn", "Email"]);
 });

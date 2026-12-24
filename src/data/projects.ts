@@ -61,6 +61,31 @@ export type Project = {
 
 export const projects: Project[] = [
   {
+    slug: "shadowlens",
+    title: "ShadowLens",
+    tagline: "Checks workplace AI chats for privacy leaks.",
+    role: "Full-stack Developer, Solo",
+    year: "2026",
+    categories: ["AI & ML", "Web", "Security"],
+    description:
+      "An audit platform for conversations with AI assistants. It flags privacy leaks, illegal requests and policy violations, then leaves the final verdict to a person. Built with React, FastAPI and SQLite.",
+    stack: ["React", "TypeScript", "Python", "FastAPI", "SQLite", "Docker"],
+    caseStudy: "/projects/shadowlens",
+    repo: "https://github.com/khushanmz05/shadowlens-ci",
+    featured: true,
+    school: true,
+    metrics: [
+      { value: "6 of 7", label: "privacy leaks found in testing" },
+      { value: "40", label: "hand-labelled conversations" },
+      { value: "500+", label: "automated tests" },
+    ],
+    image: "/shadowlens/home.png",
+    scene: "render",
+    theme: { bg: "#d5e4f2", ink: "#12304a" },
+    pitch:
+      "It reads a company's AI chats and flags privacy leaks and risky requests. A person always makes the final call. I'm building it on my own.",
+  },
+  {
     slug: "sensai",
     title: "Sensai",
     tagline: "A local-first AI assistant you can audit.",
@@ -68,8 +93,8 @@ export const projects: Project[] = [
     year: "2026",
     categories: ["AI & ML", "Web"],
     description:
-      "A local-first assistant built on Ollama with streaming chat, schema-validated JSON output, guarded file access, MCP tools, web search and a FastAPI web console.",
-    stack: ["Python", "FastAPI", "Ollama", "SQLite", "MCP", "JSON Schema"],
+      "A local-first assistant built on Ollama with streaming chat, document search, schema-validated JSON output, guarded file access, MCP tools, web search and a FastAPI web console.",
+    stack: ["Python", "FastAPI", "Ollama", "RAG", "SQLite", "MCP"],
     caseStudy: "/projects/sensai",
     repo: "https://github.com/khushanmz05/Sensai",
     featured: true,
@@ -82,7 +107,7 @@ export const projects: Project[] = [
     cover: "terminal",
     theme: { bg: "#0f1f1a", ink: "#e9f7ef" },
     pitch:
-      "An AI assistant that runs on your own machine. I built the part that checks its answers and limits what it can touch.",
+      "An AI assistant that runs on your own machine. I built its document search, the check for made-up answers and the tests that attack it.",
   },
   {
     slug: "dashboard",
@@ -148,7 +173,7 @@ export const projects: Project[] = [
     slug: "mytorch",
     title: "MyTorch",
     tagline: "A neural network and chess analyzer written from scratch.",
-    role: "Machine Learning, Team of 2",
+    role: "Architecture, Team of 2",
     year: "2026",
     categories: ["AI & ML"],
     description:
@@ -371,7 +396,7 @@ export const categories: Array<ProjectCategory | "All"> = [
   "Data",
 ];
 
-export const featuredProjects = ["sensai", "dashboard", "mytorch", "livedrop"]
+export const featuredProjects = ["shadowlens", "sensai", "dashboard", "mytorch", "livedrop"]
   .map((slug) => projects.find((project) => project.slug === slug))
   .filter((project): project is Project => Boolean(project));
 

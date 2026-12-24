@@ -7,7 +7,7 @@ test("homepage leads with the headline and the featured work", async ({ page }) 
   const bands = await page
     .locator("[data-band]")
     .evaluateAll((els) => els.map((el) => (el as HTMLElement).dataset.band));
-  expect(bands).toEqual(["sensai", "dashboard", "mytorch", "livedrop"]);
+  expect(bands).toEqual(["shadowlens", "sensai", "dashboard", "mytorch", "livedrop"]);
 });
 
 for (const [slug, colour] of [["zappy", "rgb(59, 90, 16)"], ["sensai", "rgb(15, 31, 26)"]]) {

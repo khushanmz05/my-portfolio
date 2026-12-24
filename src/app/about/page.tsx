@@ -60,8 +60,8 @@ export default function About() {
                 Khushan Kanakrai
               </h1>
               <p className="mt-3 max-w-md text-sm leading-6 text-mute md:text-base">
-                Software engineering student at Epitech Barcelona. Portuguese,
-                English and French.
+                Software engineering student at Epitech Barcelona. I speak
+                Portuguese and English, and beginner Spanish and French.
               </p>
             </div>
           </header>
@@ -105,8 +105,8 @@ export default function About() {
           <section className="mt-16">
             <h2 className="text-2xl font-bold tracking-tight">Now</h2>
             <p className="mt-3 max-w-xl text-base leading-7 text-mute">
-              I&apos;m studying at Epitech Barcelona, building Sensai and other
-              local-first AI tools. I&apos;m looking for a full-stack or AI
+              I&apos;m studying at Epitech Barcelona and working on two
+              projects, AREA and ShadowLens. I&apos;m looking for a full-stack or AI
               engineering internship where I can keep shipping.
             </p>
 

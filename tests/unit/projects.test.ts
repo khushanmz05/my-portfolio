@@ -10,8 +10,9 @@ test("slugs are unique", () => {
   expect(new Set(projects.map((p) => p.slug)).size).toBe(projects.length);
 });
 
-test("featured resolves to 4 projects, sensai first", () => {
+test("featured resolves to 5 projects, shadowlens first", () => {
   expect(featuredProjects.map((p) => p.slug)).toEqual([
+    "shadowlens",
     "sensai",
     "dashboard",
     "mytorch",

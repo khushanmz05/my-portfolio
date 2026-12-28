@@ -1,12 +1,12 @@
-import { afterEach, vi } from "vitest";
-import { getActivity, summarise, windowBefore } from "@/data/activity";
+import { summarise, windowBefore } from "@/data/activity";
 import snapshot from "@/data/activity-snapshot.json";
 
-const commit = (sha: string, date: string) => ({ sha, commit: { author: { date } } });
+const commit = (message: string, date: string, repo = "someone/project") => ({
+  commit: { message, author: { date } },
+  repository: { full_name: repo },
+});
 // A Wednesday, so the last complete week ends on Sunday 20 December.
 const now = new Date("2026-12-23T12:00:00Z");
-
-afterEach(() => vi.unstubAllGlobals());
 
 test("the window is twelve complete weeks, Monday to Sunday", () => {
   expect(windowBefore(now)).toEqual({ from: "2026-09-28", to: "2026-12-20" });
@@ -43,23 +43,25 @@ test("the busiest and quietest days are named", () => {
   expect(activity.quietest).toBe("Tuesday");
 });
 
-test("when GitHub refuses, the saved figures are used", async () => {
-  vi.stubGlobal("fetch", async () => new Response("{}", { status: 403 }));
-  expect(await getActivity(now)).toEqual(snapshot);
-});
-
-test("an incomplete answer from GitHub is not trusted", async () => {
-  vi.stubGlobal("fetch", async () =>
-    Response.json({ total_count: 260, incomplete_results: true, items: [commit("a", "2026-12-14T10:00:00Z")] }),
+test("a commit copied to another repository counts once", () => {
+  const date = "2026-12-14T10:00:00.000+01:00";
+  const activity = summarise(
+    [commit("add login", date, "school/area"), commit("add login\n\nmore detail", date, "me/area")],
+    windowBefore(now),
   );
-  expect(await getActivity(now)).toEqual(snapshot);
+  expect(activity.weeks[11]).toBe(1);
 });
 
-test("every page of results is read", async () => {
-  const items = Array.from({ length: 130 }, (_, i) => commit(String(i), "2026-12-16T10:00:00.000+01:00"));
-  vi.stubGlobal("fetch", async (url: string) => {
-    const page = Number(new URL(url).searchParams.get("page"));
-    return Response.json({ total_count: 130, incomplete_results: false, items: items.slice((page - 1) * 100, page * 100) });
-  });
-  expect((await getActivity(now)).weeks[11]).toBe(130);
+test("commits to this website are left out", () => {
+  const activity = summarise(
+    [commit("a", "2026-12-14T10:00:00.000+01:00", "khushanmz05/my-portfolio")],
+    windowBefore(now),
+  );
+  expect(activity.weeks[11]).toBe(0);
+});
+
+test("the saved figures hold twelve weekly totals and nothing about the repositories", () => {
+  expect(Object.keys(snapshot).sort()).toEqual(["busiest", "from", "quietest", "to", "weeks"]);
+  expect(snapshot.weeks).toHaveLength(12);
+  expect(Date.parse(snapshot.to) - Date.parse(snapshot.from)).toBe(83 * 86_400_000);
 });

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Container from "@/components/Container";
 import CommitBars from "@/components/scenes/CommitBars";
-import { getActivity } from "@/data/activity";
+import snapshot from "@/data/activity-snapshot.json";
 
 /** A slow spell says nothing useful, so below this the chart is left out. */
 const WORTH_SHOWING = 5;
@@ -15,8 +15,8 @@ const formatDay = (time: number, year = false) =>
     ...(year ? { year: "numeric" } : {}),
   });
 
-export default async function BehindTheCommits() {
-  const { from, to, weeks, busiest, quietest } = await getActivity();
+export default function BehindTheCommits() {
+  const { from, to, weeks, busiest, quietest } = snapshot;
   const perWeek = Math.round(weeks.reduce((a, b) => a + b, 0) / weeks.length);
   const start = Date.parse(from);
   const bars = weeks.map((count, index) => ({
@@ -47,7 +47,8 @@ export default async function BehindTheCommits() {
               <p className="text-2xl font-bold">{perWeek} commits a week</p>
               <p className="mt-3 max-w-md leading-7 text-mute">
                 That&apos;s my average on GitHub over the 12 weeks to{" "}
-                {formatDay(Date.parse(to), true)}. {busiest}s are my busiest day.{" "}
+                {formatDay(Date.parse(to), true)}, including private school
+                projects. {busiest}s are my busiest day.{" "}
                 {quietest}s are my quietest.
               </p>
             </div>

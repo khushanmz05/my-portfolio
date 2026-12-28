@@ -1,16 +1,14 @@
-import { socials } from "@/data/site";
-import snapshot from "@/data/activity-snapshot.json";
-
 const WEEKS = 12;
 const DAY = 86_400_000;
-const PER_PAGE = 100;
-/** GitHub's search never returns more than 1,000 results. */
-const MAX_PAGES = 10;
+const THIS_SITE = "khushanmz05/my-portfolio";
 const dayNames = [
   "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday",
 ];
 
-type Commit = { sha: string; commit: { author: { date: string } } };
+export type Commit = {
+  commit: { message: string; author: { date: string } };
+  repository: { full_name: string };
+};
 type Period = { from: string; to: string };
 
 export type Activity = Period & {
@@ -34,8 +32,16 @@ export function summarise(commits: Commit[], period: Period): Activity {
   const days = Array<number>(7).fill(0);
   const start = Date.parse(period.from);
 
-  // Forks and mirrors list the same commit more than once.
-  const dates = new Map(commits.map((c) => [c.sha, c.commit.author.date]));
+  // School projects often have a second, public copy. The same commit can get a
+  // new id there, but it keeps its date and message.
+  const dates = new Map(
+    commits
+      .filter(({ repository }) => repository.full_name !== THIS_SITE)
+      .map(({ commit: { author, message } }) => [
+        `${Date.parse(author.date)} ${message.split("\n")[0]}`,
+        author.date,
+      ]),
+  );
   for (const date of dates.values()) {
     // The written date keeps the day it was for me, whatever the time zone.
     const day = (Date.parse(date.slice(0, 10)) - start) / DAY;
@@ -50,34 +56,4 @@ export function summarise(commits: Commit[], period: Period): Activity {
     busiest: dayNames[days.indexOf(Math.max(...days))],
     quietest: dayNames[days.indexOf(Math.min(...days))],
   };
-}
-
-async function fetchCommits({ from, to }: Period) {
-  const login = new URL(socials[0].href).pathname.slice(1);
-  const commits: Commit[] = [];
-  for (let page = 1; page <= MAX_PAGES; page++) {
-    const response = await fetch(
-      `https://api.github.com/search/commits?q=author:${login}+author-date:${from}..${to}&sort=author-date&per_page=${PER_PAGE}&page=${page}`,
-      {
-        headers: { Accept: "application/vnd.github+json" },
-        signal: AbortSignal.timeout(8000),
-      },
-    );
-    if (!response.ok) throw new Error(`GitHub answered ${response.status}`);
-    const result = await response.json();
-    if (result.incomplete_results) throw new Error("GitHub sent a partial answer");
-    commits.push(...result.items);
-    if (commits.length >= result.total_count || result.items.length === 0) break;
-  }
-  return commits;
-}
-
-/** Public commits from GitHub, or the saved figures when it can't be reached. */
-export async function getActivity(now = new Date()): Promise<Activity> {
-  try {
-    const period = windowBefore(now);
-    return summarise(await fetchCommits(period), period);
-  } catch {
-    return snapshot;
-  }
 }

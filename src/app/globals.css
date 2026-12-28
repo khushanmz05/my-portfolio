@@ -122,6 +122,30 @@ body {
   transform: scaleY(0);
 }
 
+.lens {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.path-bar {
+  transform-origin: left;
+}
+
+.route {
+  stroke-dasharray: 1;
+}
+
+/* The repair scene: beat 0 shows the fault, everything after it the fix. */
+[data-scene="repair"] :is([data-fault], [data-fix]) {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+[data-scene="repair"]:not([data-beat="0"]) [data-fault],
+[data-scene="repair"][data-beat="0"] [data-fix] {
+  opacity: 0;
+}
+
 .fix-word {
   display: inline-block;
   transform-origin: 4% 88%;
@@ -245,6 +269,33 @@ body {
   }
 }
 
+@keyframes fault {
+  0%,
+  90% {
+    opacity: 1;
+  }
+  20%,
+  60% {
+    translate: -2px;
+  }
+  40%,
+  80% {
+    translate: 2px;
+  }
+}
+
+@keyframes extend {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes route {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
 @keyframes scan {
   from {
     transform: none;
@@ -293,6 +344,26 @@ body {
 
   [data-scene="bars"][data-beat="1"] .bar {
     animation: grow 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  .lens {
+    animation: pop 0.6s var(--wait, 0s) cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  .path-bar {
+    animation: extend 0.9s 0.2s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
+  .route {
+    animation: route var(--time, 0.5s) var(--wait) ease-in-out backwards;
+  }
+
+  [data-scene="repair"][data-beat="1"] [data-fault] {
+    animation: fault 0.7s;
+  }
+
+  [data-scene="repair"][data-beat="1"] [data-fix] {
+    animation: pop 0.5s 0.7s cubic-bezier(0.16, 1, 0.3, 1) backwards;
   }
 
   .scan {

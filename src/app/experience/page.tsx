@@ -1,110 +1,110 @@
 import type { Metadata } from "next";
-import Container from "@/components/Container";
 import Image from "next/image";
+import ButtonLink from "@/components/ButtonLink";
+import Container from "@/components/Container";
+import CornerShapes from "@/components/CornerShapes";
+import RepairScene, { type RepairKind } from "@/components/scenes/RepairScene";
+import { site } from "@/data/site";
 
-type ExperienceItem = {
-  role: string;
-  company: string;
-  location: string;
-  dates: string;
-  summary: string;
-  highlights: string[];
-  logo: string;
-};
-
-const experience: ExperienceItem[] = [
+const jobs: { kind: RepairKind; title: string; text: string }[] = [
   {
-    role: "IT Technician Assistant (Intern)",
-    company: "Infotech (Papers & Services)",
-    location: "Tete, Mozambique",
-    dates: "Jul 2025 — Dec 2025",
-    summary:
-      "Provided hands-on IT support in a technology retail environment, diagnosing hardware and software issues for clients and staff while configuring systems, networks and devices.",
-    highlights: [
-      "Diagnosed and resolved hardware and software issues across 10–20 client workstations each week.",
-      "Installed and configured Windows, business software, printers and workstation components.",
-      "Troubleshot client network connectivity issues and implemented configuration and hardware fixes.",
-      "Configured commercial CCTV systems and supported cabling and device connectivity.",
-      "Explained technical solutions clearly to clients with different levels of experience.",
-    ],
-    logo: "/logos/infotech.jpg",
+    kind: "computer",
+    title: "10 to 20 computers a week",
+    text: "I diagnosed and fixed hardware and software problems on client workstations, often with someone waiting.",
+  },
+  {
+    kind: "talk",
+    title: "The person waiting",
+    text: "I explained each fix in plain language, to people with very different levels of experience.",
+  },
+  {
+    kind: "printer",
+    title: "Windows and printers",
+    text: "I installed and configured Windows, business software, printers and workstation parts.",
+  },
+  {
+    kind: "network",
+    title: "Client networks",
+    text: "I traced why connections dropped, then fixed the configuration or the hardware.",
+  },
+  {
+    kind: "camera",
+    title: "Security cameras",
+    text: "I configured commercial CCTV systems and helped with cabling and connecting devices.",
   },
 ];
 
 export const metadata: Metadata = {
   title: "Experience",
   description:
-    "Six months of IT support in Tete, Mozambique — the job that taught me to debug with someone standing over my shoulder.",
+    "Six months of IT support in Tete, Mozambique: the job that taught me to debug with someone waiting.",
   alternates: { canonical: "/experience" },
 };
 
 export default function Experience() {
   return (
     <>
-
-      <Container className="pt-12 md:pt-16">
-
-        <div className="relative max-w-3xl">
-          <header className="max-w-2xl">
-            <h1 className="text-5xl font-bold tracking-tight md:text-6xl">
-              Experience
+      <section className="relative">
+        <CornerShapes />
+        <Container>
+          <div className="relative pb-16 pt-24 md:pb-24 lg:pl-[25%] lg:pt-20">
+            <h1 className="max-w-3xl wrap-break-word text-5xl font-bold leading-[1.05] tracking-tight xl:text-6xl">
+              Six months of fixing things{" "}
+              <span className="text-fill">while someone waited</span>
             </h1>
-            <p className="mt-5 text-base leading-7 text-mute md:text-lg">
-              Six months of IT support in Tete, Mozambique — the job that taught
-              me to debug with someone standing over my shoulder.
-            </p>
-          </header>
 
-          {experience.map((item) => (
-            <section
-              key={item.company}
-              className="mt-14 border-t border-line pt-8"
-            >
-              <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
-                <div className="flex items-start gap-4">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-full border border-line bg-white">
-                    <Image
-                      src={item.logo}
-                      alt={`${item.company} logo`}
-                      width={44}
-                      height={44}
-                      className="h-full w-full object-contain p-1"
-                    />
-                  </div>
-
-                  <div>
-                    <h2 className="text-2xl font-bold tracking-tight text-ink">
-                      {item.role}
-                    </h2>
-                    <p className="mt-1 text-sm font-medium text-ink">
-                      {item.company}, {item.location}
-                    </p>
-                  </div>
-                </div>
-
-                <span className="text-sm text-mute">{item.dates}</span>
+            <div className="mt-9 flex flex-col gap-5 sm:flex-row sm:items-center">
+              <Image
+                src="/logos/infotech.jpg"
+                alt="Infotech logo"
+                width={174}
+                height={82}
+                className="h-16 w-28 shrink-0 rounded-xl bg-white object-contain p-2"
+              />
+              <div>
+                <h2 className="text-xl font-bold">IT Technician Assistant, intern</h2>
+                <p className="mt-1 leading-7 text-mute">
+                  Infotech (Papers &amp; Services), Tete, Mozambique
+                  <br />
+                  July to December 2025
+                </p>
               </div>
+            </div>
+          </div>
+        </Container>
+      </section>
 
-              <p className="mt-6 text-base leading-7 text-mute">
-                {item.summary}
-              </p>
+      <section className="relative bg-card py-16 md:py-20">
+        <Container>
+          <h2 className="text-4xl font-bold tracking-tight md:text-5xl">What came in</h2>
+          <ul className="mt-12 grid gap-x-10 gap-y-14 sm:grid-cols-2 lg:grid-cols-6">
+            {jobs.map((job, index) => (
+              <li key={job.title} className={index < 2 ? "lg:col-span-3" : "lg:col-span-2"}>
+                <RepairScene kind={job.kind} />
+                <h3 className="mt-6 text-2xl font-bold tracking-tight">{job.title}</h3>
+                <p className="mt-2 max-w-md leading-7 text-mute">{job.text}</p>
+              </li>
+            ))}
+          </ul>
+        </Container>
+      </section>
 
-              <div className="mt-6 border-t border-line pt-5">
-                <p className="text-sm font-medium text-mute">What I did</p>
-
-                <ul className="mt-4 space-y-3 text-sm leading-6 text-mute md:text-base">
-                  {item.highlights.map((highlight) => (
-                    <li key={highlight} className="flex gap-3">
-                      <span className="mt-2 h-1.5 w-1.5 shrink-0 rounded-full bg-fill" />
-                      <span>{highlight}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </section>
-          ))}
-        </div>
-      </Container>
+      <section className="pt-16 md:pt-20">
+        <Container>
+          <h2 className="text-4xl font-bold tracking-tight md:text-5xl">What I kept from it</h2>
+          <p className="mt-5 max-w-2xl text-xl leading-9 text-mute">
+            Most of the job was diagnosis. I still write software that way: find
+            out why it broke, fix that, then explain it so the next person
+            understands.
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <ButtonLink href="/projects">See the work</ButtonLink>
+            <ButtonLink href={`mailto:${site.email}`} variant="secondary">
+              Get in touch
+            </ButtonLink>
+          </div>
+        </Container>
+      </section>
     </>
   );
 }

@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import ButtonLink from "@/components/ButtonLink";
 import Container from "@/components/Container";
+import CornerShapes from "@/components/CornerShapes";
+import JourneyMap from "@/components/scenes/JourneyMap";
 import SocialIcon from "@/components/SocialIcon";
 import { places } from "@/data/places";
 import { site, socials } from "@/data/site";
@@ -17,28 +18,7 @@ export default function About() {
   return (
     <>
       <section className="relative">
-        {/* Reaches up behind the top bar, which stays clear while this is under it. */}
-        <svg
-          data-corner
-          aria-hidden="true"
-          viewBox="0 0 360 240"
-          className="absolute -top-24 left-0 w-56 text-card sm:w-72 lg:w-[25vw]"
-        >
-          <path
-            fill="currentColor"
-            d="M0 0h326c44 62 40 116-4 156-36 32-86 36-140 34C96 187 42 184 0 240Z"
-          />
-        </svg>
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 390 290"
-          className="absolute bottom-0 right-0 hidden w-[27vw] text-card lg:block"
-        >
-          <path
-            fill="currentColor"
-            d="M390 0v290H34C-8 232-14 176 30 136c36-32 84-38 140-36 96 4 172 10 220-100Z"
-          />
-        </svg>
+        <CornerShapes />
 
         <Container>
           <div className="relative grid gap-x-16 pt-24 lg:min-h-[min(calc(100svh-4.75rem),52rem)] lg:grid-cols-[1fr_1.15fr] lg:grid-rows-[1fr_auto_auto_1fr] lg:pt-10">
@@ -52,33 +32,8 @@ export default function About() {
               </p>
             </div>
 
-            <div className="relative mt-10 flex justify-center self-end lg:col-start-1 lg:row-span-4 lg:row-start-1 lg:mt-0">
-              <div
-                aria-hidden="true"
-                className="absolute bottom-[12%] right-1/2 h-[14%] w-screen bg-line"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute bottom-0 left-[58%] h-[78%] w-[19%] origin-bottom bg-line motion-safe:animate-[grow_0.7s_0.15s_cubic-bezier(0.16,1,0.3,1)_backwards]"
-              />
-              <div
-                aria-hidden="true"
-                className="absolute right-[36%] top-[3%] aspect-square w-[58%] rounded-full bg-fill motion-safe:animate-[pop_0.7s_cubic-bezier(0.16,1,0.3,1)_backwards]"
-              />
-              {/* A ground line for the photo where no section starts right below it. */}
-              <div
-                aria-hidden="true"
-                className="absolute bottom-0 left-1/2 h-1 w-screen -translate-x-1/2 bg-line lg:hidden"
-              />
-              <Image
-                src="/khushan-cutout.webp"
-                alt="Khushan Kanakrai"
-                width={666}
-                height={1465}
-                priority
-                sizes="(min-width: 1024px) 330px, 240px"
-                className="relative h-auto w-60 lg:w-[330px]"
-              />
+            <div className="mx-auto mt-8 w-full max-w-md lg:col-start-1 lg:row-span-4 lg:row-start-1 lg:mt-0 lg:max-w-none lg:self-center lg:py-8">
+              <JourneyMap />
             </div>
 
             <div className="relative z-10 pb-16 pt-10 lg:col-start-2 lg:row-start-3 lg:pt-8">
@@ -143,17 +98,10 @@ export default function About() {
           <ol className="mt-10 grid gap-12 lg:grid-cols-3 lg:gap-10">
             {places.map((place) => (
               <li key={place.name}>
-                <Image
-                  src={place.flag}
-                  alt={`Flag of ${place.country}`}
-                  width={128}
-                  height={96}
-                  unoptimized
-                  className="rounded-lg"
-                />
-                <h3 className="mt-5 text-2xl font-bold tracking-tight">
+                <h3 className="text-2xl font-bold tracking-tight">
                   {place.name}
                 </h3>
+                <p className="mt-1 font-bold text-fill">{place.when}</p>
                 <div className="mt-3 max-w-xl space-y-3 leading-7 text-mute">
                   {place.paragraphs.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>

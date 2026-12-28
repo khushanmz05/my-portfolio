@@ -1,33 +1,10 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import ButtonLink from "@/components/ButtonLink";
 import Container from "@/components/Container";
-import Image from "next/image";
+import SocialIcon from "@/components/SocialIcon";
+import { places } from "@/data/places";
 import { site, socials } from "@/data/site";
-
-const places = [
-  {
-    name: "Mozambique",
-    paragraphs: [
-      "I was born and raised here, and it is where I first got curious about computers — less about using them than about why they broke.",
-      "It is also where I did my first real IT work: six months as a technician in Tete after my first year at Epitech, covering hardware, Windows, printers, client networks, CCTV and support for people who just needed their machine to work.",
-      "Most of that job was diagnosis, often with someone waiting. It taught me to debug under real constraints and to explain a fix in plain language.",
-    ],
-  },
-  {
-    name: "Malawi",
-    paragraphs: [
-      "I moved here for high school and stayed six years, finishing with an IGCSE.",
-      "Six years away from home taught me to ask questions early instead of pretending I understood. I still try to work that way.",
-    ],
-  },
-  {
-    name: "Barcelona",
-    paragraphs: [
-      "I moved back to Mozambique after Malawi, then to Barcelona the same year, for Epitech. The first year was C, memory and a lot of debugging; since then I have moved into full-stack development and AI.",
-      "I now build products end to end: React and Next.js interfaces, Node and Python APIs, and local models where they make sense. The systems foundation explains what the abstractions hide; the products are where I want to spend my time.",
-    ],
-  },
-];
 
 export const metadata: Metadata = {
   title: "About",
@@ -39,109 +16,154 @@ export const metadata: Metadata = {
 export default function About() {
   return (
     <>
+      <section className="relative">
+        {/* Reaches up behind the top bar, which stays clear while this is under it. */}
+        <svg
+          data-corner
+          aria-hidden="true"
+          viewBox="0 0 360 240"
+          className="absolute -top-24 left-0 w-56 text-card sm:w-72 lg:w-[25vw]"
+        >
+          <path
+            fill="currentColor"
+            d="M0 0h326c44 62 40 116-4 156-36 32-86 36-140 34C96 187 42 184 0 240Z"
+          />
+        </svg>
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 390 290"
+          className="absolute bottom-0 right-0 hidden w-[27vw] text-card lg:block"
+        >
+          <path
+            fill="currentColor"
+            d="M390 0v290H34C-8 232-14 176 30 136c36-32 84-38 140-36 96 4 172 10 220-100Z"
+          />
+        </svg>
 
-      <Container className="pt-12 md:pt-16">
+        <Container>
+          <div className="relative grid gap-x-16 pt-24 lg:min-h-[min(calc(100svh-4.75rem),52rem)] lg:grid-cols-[1fr_1.15fr] lg:grid-rows-[1fr_auto_auto_1fr] lg:pt-10">
+            <div className="lg:col-start-2 lg:row-start-2">
+              <h1 className="wrap-break-word text-5xl font-bold leading-[1.05] tracking-tight xl:text-6xl">
+                Hello, I&rsquo;m{" "}
+                <span className="text-fill">Khushan Kanakrai</span>
+              </h1>
+              <p className="mt-3 text-2xl text-fill md:text-3xl">
+                Software engineering student
+              </p>
+            </div>
 
-        <div className="relative max-w-3xl">
-          <header className="flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-8">
-            <div className="relative aspect-[4/5] w-28 shrink-0 overflow-hidden rounded-3xl bg-card sm:w-40">
+            <div className="relative mt-10 flex justify-center self-end lg:col-start-1 lg:row-span-4 lg:row-start-1 lg:mt-0">
+              <div
+                aria-hidden="true"
+                className="absolute bottom-[12%] right-1/2 h-[14%] w-screen bg-line"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute bottom-0 left-[58%] h-[78%] w-[19%] origin-bottom bg-line motion-safe:animate-[grow_0.7s_0.15s_cubic-bezier(0.16,1,0.3,1)_backwards]"
+              />
+              <div
+                aria-hidden="true"
+                className="absolute right-[36%] top-[3%] aspect-square w-[58%] rounded-full bg-fill motion-safe:animate-[pop_0.7s_cubic-bezier(0.16,1,0.3,1)_backwards]"
+              />
+              {/* A ground line for the photo where no section starts right below it. */}
+              <div
+                aria-hidden="true"
+                className="absolute bottom-0 left-1/2 h-1 w-screen -translate-x-1/2 bg-line lg:hidden"
+              />
               <Image
-                src="/Image-portrait.jpeg"
+                src="/khushan-cutout.webp"
                 alt="Khushan Kanakrai"
-                fill
+                width={666}
+                height={1465}
                 priority
-                sizes="(min-width: 640px) 160px, 112px"
-                className="object-cover"
+                sizes="(min-width: 1024px) 330px, 240px"
+                className="relative h-auto w-60 lg:w-[330px]"
               />
             </div>
 
-            <div className="sm:pt-2">
-              <h1 className="text-5xl font-bold tracking-tight md:text-6xl">
-                Khushan Kanakrai
-              </h1>
-              <p className="mt-3 max-w-md text-sm leading-6 text-mute md:text-base">
-                Software engineering student at Epitech Barcelona. I speak
-                Portuguese and English, and beginner Spanish and French.
+            <div className="relative z-10 pb-16 pt-10 lg:col-start-2 lg:row-start-3 lg:pt-8">
+              <div className="max-w-xl space-y-5 text-lg leading-8 text-mute">
+                <p>
+                  I came to software through hardware. Before I was writing
+                  React or running local models, I was reinstalling Windows and
+                  tracing why a client&apos;s network had dropped. I still start
+                  from the failure, not the framework.
+                </p>
+                <p>
+                  I&apos;m studying at Epitech Barcelona and working on two
+                  projects, AREA and ShadowLens. I&apos;m looking for a
+                  full-stack or AI engineering internship. I speak Portuguese
+                  and English, and beginner Spanish and French.
+                </p>
+              </div>
+
+              <div className="mt-8 flex flex-wrap gap-3">
+                <ButtonLink href={`mailto:${site.email}`}>Get in touch</ButtonLink>
+                <ButtonLink href="/projects" variant="secondary">
+                  See the work
+                </ButtonLink>
+              </div>
+
+              <p className="mt-5">
+                <a
+                  href={`mailto:${site.email}`}
+                  className="tap break-all transition hover:text-fill"
+                >
+                  {site.email}
+                </a>
               </p>
+              <ul className="mt-4 flex gap-3">
+                {socials.map(
+                  ({ label, href }) =>
+                    label !== "Email" && (
+                      <li key={label}>
+                        <a
+                          href={href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          aria-label={label}
+                          className="flex h-11 w-11 items-center justify-center rounded-full bg-fill text-on-fill transition hover:bg-ink motion-safe:active:scale-[0.97]"
+                        >
+                          <SocialIcon name={label} />
+                        </a>
+                      </li>
+                    ),
+                )}
+              </ul>
             </div>
-          </header>
+          </div>
+        </Container>
+      </section>
 
-          <p className="mt-10 max-w-2xl text-xl leading-9 text-ink md:text-2xl md:leading-10">
-            I came to software through hardware. Before I was writing React or
-            running local models, I was reinstalling Windows, configuring
-            printers and tracing why a client&apos;s network had dropped. That
-            background still shapes how I work: start from the failure, not the
-            framework.
-          </p>
-
-          <div className="mt-14 border-t border-line">
+      <section className="relative bg-card py-16 md:py-20">
+        <Container>
+          <h2 className="text-4xl font-bold tracking-tight md:text-5xl">
+            Where I&apos;ve lived
+          </h2>
+          <ol className="mt-10 grid gap-12 lg:grid-cols-3 lg:gap-10">
             {places.map((place) => (
-              <section
-                key={place.name}
-                className="border-b border-line py-8 md:grid md:grid-cols-[160px_1fr] md:gap-8"
-              >
-                <h2 className="text-2xl font-bold tracking-tight">
+              <li key={place.name}>
+                <Image
+                  src={place.flag}
+                  alt={`Flag of ${place.country}`}
+                  width={128}
+                  height={96}
+                  unoptimized
+                  className="rounded-lg"
+                />
+                <h3 className="mt-5 text-2xl font-bold tracking-tight">
                   {place.name}
-                </h2>
-
-                <div className="mt-3 space-y-3 md:mt-0">
-                  {place.paragraphs.map((paragraph, index) => (
-                    <p
-                      key={paragraph}
-                      className={
-                        index === place.paragraphs.length - 1
-                          ? "text-base leading-7 text-ink"
-                          : "text-base leading-7 text-mute"
-                      }
-                    >
-                      {paragraph}
-                    </p>
+                </h3>
+                <div className="mt-3 max-w-xl space-y-3 leading-7 text-mute">
+                  {place.paragraphs.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
                   ))}
                 </div>
-              </section>
+              </li>
             ))}
-          </div>
-
-          <section className="mt-16">
-            <h2 className="text-2xl font-bold tracking-tight">Now</h2>
-            <p className="mt-3 max-w-xl text-base leading-7 text-mute">
-              I&apos;m studying at Epitech Barcelona and working on two
-              projects, AREA and ShadowLens. I&apos;m looking for a full-stack or AI
-              engineering internship where I can keep shipping.
-            </p>
-
-            <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-              <ButtonLink href={`mailto:${site.email}`}>Email me</ButtonLink>
-              <ButtonLink href="/projects" variant="secondary">
-                See the work
-              </ButtonLink>
-            </div>
-
-            <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-mute">
-              {socials
-                .filter((social) => social.external)
-                .map((social) => (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="tap underline decoration-fill underline-offset-4 transition hover:text-fill"
-                  >
-                    {social.label}
-                  </a>
-                ))}
-              <a
-                href={site.cvPath}
-                download
-                className="tap underline decoration-fill underline-offset-4 transition hover:text-fill"
-              >
-                CV
-              </a>
-            </div>
-          </section>
-        </div>
-      </Container>
+          </ol>
+        </Container>
+      </section>
     </>
   );
 }

@@ -1,46 +1,30 @@
-# Khushan Kanakrai — Portfolio
+# Khushan Kanakrai's portfolio
 
-Personal portfolio built with Next.js (App Router), React 19, TypeScript, Tailwind CSS v4 and framer-motion. Every route is statically prerendered.
+**Visit it at [khushan-portfolio.vercel.app](https://khushan-portfolio.vercel.app)**
 
-## Setup
+I'm a software engineering student at Epitech Barcelona, building full-stack and AI projects. This repository holds the source of my website.
 
-Install and run from **WSL/Linux**. Native packages (SWC, lightningcss) are platform-specific, so a `node_modules` installed from Windows will not build in WSL.
+[![The homepage, with the headline "I build things and find out why they break."](docs/readme/home.png)](https://khushan-portfolio.vercel.app)
 
-```bash
-nvm use        # Node 22 (see .nvmrc)
-npm ci
-npm run dev    # http://localhost:3000
-```
+## What's on the site
 
-## Scripts
+- **[Projects](https://khushan-portfolio.vercel.app/projects):** what I've built, with write-ups on how the main ones work, what I did and what was hard. Start with [ShadowLens](https://khushan-portfolio.vercel.app/projects/shadowlens) or [Sensai](https://khushan-portfolio.vercel.app/projects/sensai).
+- **[Experience](https://khushan-portfolio.vercel.app/experience):** six months of IT support in Tete, Mozambique.
+- **[Education](https://khushan-portfolio.vercel.app/education):** my path from Malawi to Epitech, and the projects I've made there.
+- **[About](https://khushan-portfolio.vercel.app/about):** who I am and where I've lived, drawn as a map.
 
-| Script | What it does |
-|---|---|
-| `npm run dev` | Development server |
-| `npm run build` / `npm start` | Production build / serve |
-| `npm run lint` | ESLint (next/core-web-vitals) |
-| `npm run typecheck` | `tsc --noEmit` |
-| `npm test` | Vitest unit and component tests (`tests/unit`) |
-| `npm run test:e2e` | Playwright browser tests (`tests/e2e`), which build and serve the site on port 3100 |
-| `npm run check` | lint + typecheck + unit tests |
+[![The About page, with a map of a journey from Mozambique to Malawi and Barcelona](docs/readme/about.png)](https://khushan-portfolio.vercel.app/about)
 
-The first time you run the e2e tests, install the browser: `npx playwright install --with-deps chromium`.
+## How it's made
 
-## Configuration
+Next.js, React, TypeScript, Tailwind CSS and Framer Motion, hosted on Vercel.
 
-- `NEXT_PUBLIC_SITE_URL`: the public URL used for canonical links, Open Graph and the sitemap. Defaults to `https://khushan-portfolio.vercel.app`.
+- **Animations never hide content.** Each scene starts out finished and plays once when it comes into view. Visitors without JavaScript, or who prefer reduced motion, see the end result.
+- **Accessibility is tested.** Automated checks cover colour contrast, tap target size, large text and WCAG A and AA rules.
+- **Every change is checked.** Unit tests and browser tests at desktop and phone sizes run on GitHub for each pull request.
 
-## Motion
+## Get in touch
 
-Each featured project has a short scene that plays once when it scrolls into view. Scenes start out finished, so visitors without JavaScript or with reduced motion see the end result.
+I'm looking for a full-stack or AI engineering internship. You can reach me on [LinkedIn](https://www.linkedin.com/in/khushan-kanakrai-170060310/) or through [the site](https://khushan-portfolio.vercel.app/about).
 
-- Timing: `src/components/motion/useBeats.ts`
-- Scenes: `src/components/scenes/`, with their CSS in `src/app/globals.css`
-- A picture's scene is set by `scene` in `src/data/projects.ts`
-
-## Content
-
-- Projects: `src/data/projects.ts`
-- Case studies: `src/data/case-studies.ts`
-- Contact details and CV path: `src/data/site.ts`
-- "Behind the commits": shows the weekly totals saved in `src/data/activity-snapshot.json`. Run `npm run activity` to refresh them. It counts commits with the GitHub CLI (`gh auth login`), private repositories included and this one left out, and saves only the totals.
+Flags of Mozambique and Malawi from [flag-icons](https://github.com/lipis/flag-icons) (MIT). Map outlines from [Natural Earth](https://www.naturalearthdata.com).

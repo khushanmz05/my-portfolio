@@ -21,6 +21,60 @@ export type CaseStudy = {
 
 export const caseStudies: CaseStudy[] = [
   {
+    slug: "shadowlens",
+    label: "Full-stack and AI, Solo",
+    summary:
+      "An audit platform for workplace AI use. It reads conversations with AI assistants, flags privacy leaks and risky requests, and lets a person decide what really happened.",
+    sections: [
+    {
+      label: "The project",
+      title: "What are people telling their AI assistant?",
+      body: "Someone pastes a customer's details into a chatbot and nobody notices. ShadowLens gives a company a daily list of the conversations that need a look, how serious each one is and why. The conversations in the picture are made up.",
+    },
+    {
+      label: "Human review",
+      title: "The model suggests, a person decides",
+      body: "A prediction never counts as an incident on its own. An admin reads the conversation and marks it as a confirmed incident or a false alarm. Every verdict is kept, with who gave it and when.",
+    },
+    {
+      label: "My contribution",
+      title: "I'm building all of it",
+      bullets: [
+        "A React and TypeScript dashboard for reviewing conversations, tracking incidents and exporting PDF reports.",
+        "A FastAPI and SQLite backend with organisations, teams, invitations and permissions for each manager.",
+        "Privacy rules in the product itself: managers don't see conversation text by default, every view is logged and old text is deleted on a schedule.",
+        "An API with revocable keys, so other systems can send conversations in.",
+        "Versioned prompts and settings, so every result shows exactly which setup produced it.",
+      ],
+      wide: true,
+    },
+    {
+      label: "Testing the model",
+      title: "Six leaks found, one missed",
+      body: "I labelled 40 conversations by hand, including 10 I wrote because real leaks were rare in the public sample. The model in use found six of the seven privacy leaks and raised no false alarms. It's a small test, and I need more examples before I trust the numbers.",
+    },
+    {
+      label: "The hard part",
+      title: "Confidently wrong",
+      body: "The leak it missed was a medical record, scored at only 9%, so moving the threshold wouldn't have caught it. I ran ten models on the same conversations. Only one found it, and that one raised three false alarms and cost 26 times as much.",
+    },
+  ],
+    focus: [
+    {
+      title: "People decide",
+      body: "The classifier proposes and an admin confirms. The wording never mixes the two up.",
+    },
+    {
+      title: "Privacy by default",
+      body: "Access is limited, logged and separated by organisation, and text expires.",
+    },
+    {
+      title: "Built to be checked",
+      body: "More than 500 automated tests cover the backend, from permissions to deletion.",
+    },
+  ],
+  },
+  {
     slug: "sensai",
     label: "Local AI, Team of 4",
     summary:
@@ -38,13 +92,13 @@ export const caseStudies: CaseStudy[] = [
     },
     {
       label: "My contribution",
-      title: "Structured output and the safety layer",
+      title: "Search, evaluation and attack testing",
       bullets: [
-        "Built schema-validated JSON responses with a bounded correction loop and retry limits.",
-        "Worked on opt-in guardrails for input and output filtering, including email and phone redaction.",
-        "Integrated MCP tool discovery and approval so only allowlisted tools can run.",
-        "Connected live web search results as untrusted evidence, with explicit failure states.",
-        "Covered validation and retry boundaries with automated tests.",
+        "Built the document search: splitting files into chunks, creating embeddings locally and storing them in SQLite.",
+        "Combined keyword and vector search, then had the model rerank the passages and drop irrelevant ones.",
+        "Built an evaluator that scores answers for relevance and coherence and flags claims the sources don't support.",
+        "Added a semantic cache that reuses the answer when a similar question comes up again.",
+        "Built automated prompt optimization and a suite of attacks, and covered the work with automated tests.",
       ],
       wide: true,
     },
@@ -55,8 +109,8 @@ export const caseStudies: CaseStudy[] = [
     },
     {
       label: "The hard part",
-      title: "Making model output trustworthy enough to use",
-      body: "Streaming is easy to demo and hard to make dependable. Partial streams, malformed JSON, empty responses and transport errors all needed distinct handling, and only a complete question and answer pair is committed to history. The result is an assistant that fails visibly instead of quietly inventing a successful result.",
+      title: "My first fix wasn't enough",
+      body: "A document can hide instructions for the model. I wrote 13 attacks that do this, then changed how documents reach the model, marking them as untrusted. The small test model still followed some of them. It showed me that separating documents from instructions helps the design, but can't be the only defence.",
     },
   ],
     focus: [
@@ -87,13 +141,13 @@ export const caseStudies: CaseStudy[] = [
     },
     {
       label: "My contribution",
-      title: "The frontend contract",
+      title: "The server, and parts of the interface",
       bullets: [
-        "Connected the browser UI to the authentication, subscription and widget APIs.",
-        "Built widget creation, editing, deletion and ordering, including keyboard-accessible reordering.",
-        "Implemented independent refresh timers with abortable requests and a 15-second timeout.",
-        "Designed loading, empty, error and stale-data states with clear recovery actions.",
-        "Worked through responsive layouts, visible focus and labelled controls for accessibility.",
+        "Built the Node server and its API, with SQLite storing accounts, services and widgets.",
+        "Wrote registration, sessions, GitHub sign-in and account linking.",
+        "Fetched weather, GitHub and RSS data on the server and validated each widget's settings.",
+        "Built the first version of the widget controls, and later the settings form and account menu.",
+        "Split the app into separate Docker services and fixed accessibility and performance problems found by Lighthouse.",
       ],
       wide: true,
     },
@@ -184,6 +238,11 @@ export const caseStudies: CaseStudy[] = [
       body: "MyTorch implements dense layers, ReLU, sigmoid, tanh, softmax cross-entropy, mini-batch SGD, Adam, inverted dropout, L2 weight decay and early stopping directly in NumPy. The same library powers a CLI that classifies chess positions as nothing, check or checkmate for either side.",
     },
     {
+      label: "My contribution",
+      title: "Helping shape the architecture",
+      body: "This was a project for two. I helped with the architecture, and my teammate made the commits you'll find on GitHub.",
+    },
+    {
       label: "The data",
       title: "Turning a FEN into 781 numbers",
       body: "Each position becomes twelve one-hot piece planes over 64 squares, plus active colour, four castling rights and eight en-passant file values. The halfmove clock and fullmove number are deliberately excluded. Duplicate inputs were removed before an approximately 80/20 split within each class.",
@@ -197,7 +256,6 @@ export const caseStudies: CaseStudy[] = [
       label: "Training",
       title: "Two hidden layers, one honest checkpoint",
       body: "The reported run uses 128 and 64 hidden units with ReLU, dropout at 0.05, Adam at a 0.001 learning rate, L2 decay and early stopping on an internal 15% validation split. The best checkpoint landed at epoch 28 of 30.",
-      wide: true,
     },
     {
       label: "Results",

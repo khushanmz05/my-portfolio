@@ -34,7 +34,7 @@ test.each([
 test("project themes reach 4.5:1", () => {
   const themed = projects.filter((p) => p.theme);
   expect(themed.map((p) => p.slug).sort()).toEqual([
-    "dashboard", "livedrop", "mytorch", "raytracer", "sensai", "zappy",
+    "dashboard", "livedrop", "mytorch", "raytracer", "sensai", "shadowlens", "zappy",
   ]);
   for (const p of themed)
     expect(contrast(p.theme!.ink, p.theme!.bg), p.slug).toBeGreaterThanOrEqual(4.5);

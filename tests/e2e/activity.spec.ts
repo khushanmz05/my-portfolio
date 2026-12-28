@@ -14,6 +14,13 @@ test("the commit chart grows in and shows twelve weeks", async ({ page }) => {
   await expect(chart.locator("[data-top]")).toBeVisible();
 });
 
+test("says what I'm working on now", async ({ page }) => {
+  await page.goto("/");
+  const now = page.locator("[data-activity]").getByText("Right now I'm working on");
+  await expect(now).toContainText("AREA");
+  await expect(now.getByRole("link", { name: "ShadowLens" })).toHaveAttribute("href", "/projects/shadowlens");
+});
+
 test("hovering a bar shows that week's number", async ({ page }, info) => {
   test.skip(info.project.name !== "desktop");
   await page.goto("/");

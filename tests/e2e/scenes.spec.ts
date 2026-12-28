@@ -164,7 +164,7 @@ test.describe("project pile", () => {
 async function expectFinished(page: Page) {
   await page.goto("/");
   await page.waitForTimeout(300);
-  for (const slug of ["sensai", "dashboard", "mytorch", "livedrop"])
+  for (const slug of ["shadowlens", "sensai", "dashboard", "mytorch", "livedrop"])
     await expect(scene(page, slug)).toHaveAttribute("data-beat", "done");
   await expect(scene(page, "mytorch").locator("[data-verdict]")).toHaveText("Checkmate");
   await expect(scene(page, "livedrop").locator("img")).toHaveCSS("opacity", "1");

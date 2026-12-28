@@ -1,3 +1,4 @@
+import Link from "next/link";
 import Container from "@/components/Container";
 import CommitBars from "@/components/scenes/CommitBars";
 import { getActivity } from "@/data/activity";
@@ -29,6 +30,16 @@ export default async function BehindTheCommits() {
         <h2 className="text-4xl font-bold tracking-tight lg:text-5xl">
           Behind the commits
         </h2>
+        <p className="mt-4 text-lg text-mute">
+          Right now I&apos;m working on AREA, an Epitech project, and{" "}
+          <Link
+            href="/projects/shadowlens"
+            className="tap link-line font-bold text-ink transition-colors [--line-color:var(--color-fill)] hover:text-fill"
+          >
+            ShadowLens
+          </Link>
+          .
+        </p>
 
         {perWeek >= WORTH_SHOWING && (
           <div className="mt-10 grid gap-10 lg:grid-cols-[1fr_1.4fr] lg:items-end lg:gap-16">

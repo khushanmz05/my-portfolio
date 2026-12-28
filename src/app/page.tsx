@@ -8,7 +8,7 @@ import ProjectPile from "@/components/ProjectPile";
 import { featuredProjects, getProject, projects } from "@/data/projects";
 import { site } from "@/data/site";
 
-const pile = ["livedrop", "dashboard", "zappy"]
+const pile = ["livedrop", "shadowlens", "zappy"]
   .map(getProject)
   .filter((project) => project !== undefined);
 

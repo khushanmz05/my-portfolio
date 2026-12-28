@@ -6,4 +6,5 @@ export const mainRoutes = [
   "/education",
   "/projects/sensai",
   "/projects/livedrop",
+  "/projects/shadowlens",
 ] as const;

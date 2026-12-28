@@ -1,7 +1,6 @@
 export type Place = {
   name: string;
-  country: string;
-  flag: string;
+  when: string;
   paragraphs: string[];
 };
 
@@ -9,8 +8,7 @@ export type Place = {
 export const places: Place[] = [
   {
     name: "Mozambique",
-    country: "Mozambique",
-    flag: "/flags/mz.svg",
+    when: "Until 2018, and back in 2025",
     paragraphs: [
       "I was born and raised here, and it is where I first got curious about computers, less about using them than about why they broke.",
       "It is also where I did my first real IT work: six months as a technician in Tete after my first year at Epitech, covering hardware, Windows, printers, client networks, CCTV and support for people who just needed their machine to work.",
@@ -19,8 +17,7 @@ export const places: Place[] = [
   },
   {
     name: "Malawi",
-    country: "Malawi",
-    flag: "/flags/mw.svg",
+    when: "2018 to 2024",
     paragraphs: [
       "I moved here for high school and stayed six years, finishing with an IGCSE.",
       "Six years away from home taught me to ask questions early instead of pretending I understood. I still try to work that way.",
@@ -28,8 +25,7 @@ export const places: Place[] = [
   },
   {
     name: "Barcelona, Spain",
-    country: "Spain",
-    flag: "/flags/es.svg",
+    when: "Since 2024",
     paragraphs: [
       "I moved back to Mozambique after Malawi, then to Barcelona the same year, for Epitech. The first year was C, memory and a lot of debugging; since then I have moved into full-stack development and AI.",
       "I now build products end to end: React and Next.js interfaces, Node and Python APIs, and local models where they make sense. The systems foundation explains what the abstractions hide; the products are where I want to spend my time.",

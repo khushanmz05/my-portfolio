@@ -25,7 +25,7 @@ test.describe("phone layout", () => {
 
 test.describe("narrow viewport with 200% text", () => {
   test.use({ viewport: { width: 320, height: 700 } });
-  for (const route of ["/", "/projects", "/projects/sensai"]) {
+  for (const route of ["/", "/projects", "/projects/sensai", "/about", "/experience", "/education"]) {
     test(`no horizontal scroll on ${route}`, async ({ page }) => {
       await page.goto(route);
       await page.evaluate(() => (document.documentElement.style.fontSize = "200%"));
@@ -38,7 +38,7 @@ test.describe("narrow viewport with 200% text", () => {
   }
 });
 
-for (const route of ["/projects", "/education"]) {
+for (const route of ["/projects", "/education", "/experience", "/about"]) {
   test(`body copy stays under 80 characters per line on ${route}`, async ({ page }, info) => {
     test.skip(info.project.name !== "desktop");
     await page.goto(route);

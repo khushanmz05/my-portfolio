@@ -2,17 +2,15 @@ import { test, expect } from "@playwright/test";
 
 test.beforeEach(({ page }) => page.goto("/about"));
 
-test("introduces Khushan beside the cut-out photo", async ({ page }, info) => {
+test("introduces Khushan beside the map", async ({ page }, info) => {
   const heading = page.locator("h1");
   await expect(heading).toHaveText("Hello, I’m Khushan Kanakrai");
-  const photo = page.getByRole("img", { name: "Khushan Kanakrai", exact: true });
-  await expect(photo).toHaveJSProperty("complete", true);
-  expect(await photo.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
-
-  const [text, picture] = [(await heading.boundingBox())!, (await photo.boundingBox())!];
-  if (info.project.name === "desktop")
-    expect(picture.x + picture.width).toBeLessThanOrEqual(text.x);
-  else expect(text.y + text.height).toBeLessThanOrEqual(picture.y);
+  const [text, map] = [
+    (await heading.boundingBox())!,
+    (await page.getByRole("img", { name: /^Map of where I have lived/ }).boundingBox())!,
+  ];
+  if (info.project.name === "desktop") expect(map.x + map.width).toBeLessThanOrEqual(text.x);
+  else expect(text.y + text.height).toBeLessThanOrEqual(map.y);
 });
 
 test("offers every way to get in touch", async ({ page }) => {
@@ -22,17 +20,33 @@ test("offers every way to get in touch", async ({ page }) => {
     await expect(main.getByRole("link", { name })).toHaveAttribute("href", /^https:/);
 });
 
-test("shows the flag of each place, in order", async ({ page }) => {
-  const flags = page.getByRole("img", { name: /^Flag of/ });
-  expect(await flags.evaluateAll((all) => all.map((img) => (img as HTMLImageElement).alt))).toEqual([
-    "Flag of Mozambique",
-    "Flag of Malawi",
-    "Flag of Spain",
-  ]);
-  for (const flag of await flags.all()) {
-    await flag.scrollIntoViewIfNeeded();
-    await expect.poll(() => flag.evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);
+test("the map flags every country and names each stop", async ({ page, request }) => {
+  const map = page.locator("[data-journey]");
+  const flags = await map
+    .locator("image")
+    .evaluateAll((all) => all.map((image) => image.getAttribute("href")!));
+  expect(flags).toEqual(["/flags/mz.svg", "/flags/mw.svg", "/flags/es.svg"]);
+  for (const flag of flags) expect((await request.get(flag)).ok(), flag).toBe(true);
+  await expect(map.locator("text")).toHaveText(["Mozambique", "Malawi", "Barcelona"]);
+});
+
+test("the route draws itself and ends up complete", async ({ page }) => {
+  const routes = page.locator("[data-journey] .route");
+  await expect(routes).toHaveCount(3);
+  for (const route of await routes.all()) {
+    expect(await route.evaluate((el) => getComputedStyle(el).animationName)).toBe("route");
+    await expect(route).toHaveCSS("stroke-dashoffset", "0px");
   }
+});
+
+test.describe("reduced motion", () => {
+  test.use({ reducedMotion: "reduce" });
+  test("the map is complete straight away", async ({ page }) => {
+    const moving = await page
+      .locator("[data-journey] :is(.route, .lens)")
+      .evaluateAll((all) => all.filter((el) => getComputedStyle(el).animationName !== "none").length);
+    expect(moving).toBe(0);
+  });
 });
 
 test("the top bar lets the corner shape through only at the top", async ({ page }) => {

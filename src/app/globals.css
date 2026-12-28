@@ -92,6 +92,10 @@ body {
   color: var(--bar-ink, var(--color-ink));
 }
 
+.top-bar[data-clear] {
+  background: transparent;
+}
+
 .top-bar-row :focus-visible {
   outline-color: currentColor;
 }
@@ -232,6 +236,12 @@ body {
 @keyframes grow {
   from {
     transform: scaleY(0);
+  }
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0);
   }
 }
 

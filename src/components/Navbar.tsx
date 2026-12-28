@@ -44,7 +44,8 @@ function MenuIcon({ open }: { open: boolean }) {
 
 /**
  * Paints the bar in the colours of whatever project sits right below it, so it
- * reads as part of the band. Falls back to the site colours everywhere else.
+ * reads as part of the band. Falls back to the site colours everywhere else, and
+ * goes clear at the top of a page whose corner shape runs up behind it.
  */
 function useBarColours(bar: RefObject<HTMLElement | null>, pathname: string) {
   useEffect(() => {
@@ -63,6 +64,10 @@ function useBarColours(bar: RefObject<HTMLElement | null>, pathname: string) {
       const colours = under && getComputedStyle(under);
       bar.current.style.setProperty("--bar-bg", colours?.backgroundColor ?? "");
       bar.current.style.setProperty("--bar-ink", colours?.color ?? "");
+      bar.current.toggleAttribute(
+        "data-clear",
+        scrollY < 8 && document.querySelector("[data-corner]") !== null,
+      );
     };
     const schedule = () => {
       frame ||= requestAnimationFrame(paint);

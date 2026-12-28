@@ -5,6 +5,7 @@ test("the commit chart grows in and shows twelve weeks", async ({ page }) => {
   const section = page.locator("[data-activity]");
   await expect(section.getByRole("heading", { name: "Behind the commits" })).toBeVisible();
   await expect(section).toContainText(/\d+ commits a week/);
+  await expect(section).toContainText("including private school projects");
   const chart = section.locator('[data-scene="bars"]');
   await expect(chart.locator("[data-bar]")).toHaveCount(12);
   await expect(chart).toHaveAttribute("data-beat", "0");

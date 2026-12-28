@@ -15,9 +15,6 @@ const pile = ["livedrop", "shadowlens", "zappy"]
 const linkClasses =
   "tap link-line font-bold transition-colors [--line-color:var(--color-fill)] hover:text-fill";
 
-/** Rebuilds the page at most once a day, which keeps the commit figures current. */
-export const revalidate = 86400;
-
 export default function Home() {
   return (
     <>

@@ -43,4 +43,4 @@ Each featured project has a short scene that plays once when it scrolls into vie
 - Projects: `src/data/projects.ts`
 - Case studies: `src/data/case-studies.ts`
 - Contact details and CV path: `src/data/site.ts`
-- "Behind the commits": `src/data/activity.ts` reads public commits from GitHub, at most once a day. If GitHub can't be reached, it uses `src/data/activity-snapshot.json`.
+- "Behind the commits": shows the weekly totals saved in `src/data/activity-snapshot.json`. Run `npm run activity` to refresh them. It counts commits with the GitHub CLI (`gh auth login`), private repositories included and this one left out, and saves only the totals.
